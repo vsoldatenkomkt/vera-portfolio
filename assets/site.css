@@ -1806,3 +1806,24 @@ button.tp{border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.jt-dot{transition:none}}
 /* career timeline is desktop-only (Vera, 16 Nov): below 1000px the whole section is hidden again, story cards included */
 @media (max-width:999px){#resume{display:none}}
+
+/* Product & AI: the MonSéjour app (one project, so no star picker); indigo is the app's own colour, used here only */
+.js-sk .sk-solo .sk-body.sk-rail .sk-sky{display:none}
+.sk-solo .sk-kick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
+.sk-solo .sk-kick .pd-dot,.skm-card .sk-kick .pd-dot{flex:none}
+.sk-solo .sk-tools{margin-top:var(--s-4)}
+.sk-ms{position:relative;overflow:hidden;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-5);align-items:start;height:clamp(400px,36vw,480px);padding:var(--s-7) var(--s-6) 0;border-radius:8px;background:#3854E0;color:#fff;box-shadow:0 24px 48px -28px rgba(26,21,17,.35),0 8px 16px -12px rgba(26,21,17,.12)}
+.sk-ms .ms-k{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-size:15px;color:#fff}
+.sk-ms .pd-dot{background:#fff;animation:none}
+.ms-ai{display:inline-flex;align-items:center;min-height:28px;margin-left:var(--s-2);padding:0 var(--s-3);border-radius:999px;background:rgba(255,255,255,.18)}
+.sk-ms .cs-title{margin-top:var(--s-4);font-size:clamp(32px,3.2vw,44px);color:#fff}
+.ms-l{margin:var(--s-3) 0 0;font:500 20px/1.35 var(--f-body);color:#fff}
+.ms-ph{display:block;width:100%;max-width:270px;justify-self:center;padding:2.6%;border-radius:38px;background:#0B0D18}
+.ms-ph img{display:block;width:100%;height:auto;border-radius:32px}
+@media (max-width:767px){
+  .skm-sky{height:268px}
+  .skm-card .sk-ms{height:auto;margin:var(--s-3) 0 var(--s-4) !important;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-5) 0;max-height:440px;border-radius:12px}
+  .skm-card .sk-ms .cs-title{margin-top:var(--s-3);font-size:32px}
+  .skm-card .ms-ph{max-width:220px}
+  .skm-card .sk-dash-a{width:100%;justify-content:center;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(26,21,17,.12)}
+}
