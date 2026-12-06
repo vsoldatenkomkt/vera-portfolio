@@ -1,6 +1,7 @@
 /* Vera Soldatenko · site script. Language, hero typewriter, lanyard badge. */
 const WORD_COLOURS = ['--w1', '--w2', '--w3', '--w4', '--w5', '--w6'];
-let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {} return 'fr'; })();
+// English first; French only when the visitor picked it or their browser's first language is French
+let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {} return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; })();
 
 // ---------- cover: a different issue on every visit, one per speciality (same photo) ----------
 (function () {
@@ -22,12 +23,15 @@ let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s ===
 })();
 
 // ---------- language ----------
+const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et analyse consommateur' };
 function relabel() {
   document.documentElement.lang = lang;
+  document.title = TITLES[lang];
   document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang]);
   document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.langBtn === lang));
   resetTyping();
   document.querySelectorAll('[data-alt-en]').forEach(el => el.alt = el.dataset['alt' + (lang === 'fr' ? 'Fr' : 'En')]);
+  document.querySelectorAll('a[data-cv-en][data-cv-fr]').forEach(a => a.setAttribute('href', a.dataset[lang === 'fr' ? 'cvFr' : 'cvEn']));   // the CV in the page's language, even without the picker
   if (lastCounts) showCounts(lastCounts);
   const m = document.getElementById('cvMonth');   // cover date: always the current month
   if (m) m.textContent = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date());
@@ -383,7 +387,7 @@ document.querySelectorAll('.sk-rail').forEach(rail => {
   const tabs = [...sk.querySelectorAll('.sk-tab')], panels = [...sk.querySelectorAll('.sk-panel')];
   if (!tabs.length || tabs.length !== panels.length) return;
   const STAR = '<svg viewBox="0 0 23 22" aria-hidden="true" focusable="false"><path d="M12 0c1.3 7 4.1 9.7 11 11-6.9 1.3-9.7 4.1-11 11-1.3-6.9-4.1-9.7-11-11 6.9-1.3 9.7-4 11-11z"/></svg>';
-  const PTS = [[15, 44], [45, 22], [82, 56], [40, 118], [80, 158]];   // star centres: x in %, y in px (a winding path, after Vera's sketch)
+  const PTS = [[15, 44], [45, 22], [82, 56], [40, 118], [80, 158], [26, 206]];   // star centres: x in %, y in px (a winding path, after Vera's sketch)
   const T = { en: { open: 'See the project', close: 'Close', swipe: 'Tap a star or swipe' }, fr: { open: 'Voir le projet', close: 'Fermer', swipe: 'Touchez une étoile ou faites glisser' } };
   const tx = (el, k) => { el.dataset.en = T.en[k]; el.dataset.fr = T.fr[k]; el.textContent = T[lang] ? T[lang][k] : T.fr[k]; };
   const clean = el => { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); return el; };
@@ -433,7 +437,9 @@ document.querySelectorAll('.sk-rail').forEach(rail => {
         else card.appendChild(c);
       });
       const fig = figs[k];
-      if (fig) {
+      if (fig && 'inline' in fig.dataset) {   // the visual sits in the card itself, no pop-up
+        card.insertBefore(clean(fig.cloneNode(true)), card.querySelector('.sk-txt'));
+      } else if (fig) {
         const ob = document.createElement('button'); ob.type = 'button'; ob.className = 'tp skm-open';
         const ol = document.createElement('span'); tx(ol, 'open');
         ob.append(ol); ob.insertAdjacentHTML('beforeend', '<span aria-hidden="true">→</span>');
@@ -911,3 +917,19 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
   };
   b.addEventListener('click', () => set(!ul.classList.contains('open')));
 })();
+
+// ---------- coming back from the MonSéjour page: open its tab and go to the section ----------
+if (location.hash === '#monsejour') {
+  const tab = document.getElementById('skTab5'), work = document.getElementById('work');
+  if (tab && work) {
+    tab.click();
+    // sections above keep settling while the page loads, so hold the section in place until it stops or the visitor moves
+    let held = true;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { held = false; }, { once: true, passive: true }));
+    const head = document.getElementById('head');
+    const there = () => { if (!held) return; const d = work.getBoundingClientRect().top - (head ? head.offsetHeight : 0); if (Math.abs(d) > 2) scrollBy({ top: d, behavior: 'instant' }); };
+    [0, 100, 300, 600, 1000, 1600, 2400, 3200].forEach(ms => setTimeout(there, ms));
+    const ro = new ResizeObserver(there); ro.observe(document.body); setTimeout(() => ro.disconnect(), 4000);
+    addEventListener('load', () => setTimeout(there, 60));
+  }
+}
