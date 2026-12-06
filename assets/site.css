@@ -1827,3 +1827,6 @@ button.tp{border:0;cursor:pointer}
   .skm-card .ms-ph{max-width:220px}
   .skm-card .sk-dash-a{width:100%;justify-content:center;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(26,21,17,.12)}
 }
+
+/* two links side by side (MonSéjour: app page + case study) */
+.sk-dash{display:flex;flex-wrap:wrap;gap:var(--s-2)}
