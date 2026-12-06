@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonSéjour: life in France, simplified</title>
+<meta name="description" content="Residence card reminders, the papers to bring and plain-English guides to life in France. Free on iPhone.">
+<meta property="og:title" content="MonSéjour: life in France, simplified">
+<meta property="og:description" content="Residence card reminders, the papers to bring and plain-English guides to life in France. Free on iPhone.">
+<meta property="og:image" content="https://vsoldatenko.fr/MonSejour/img/en-01.jpg">
+<meta property="og:url" content="https://vsoldatenko.fr/MonSejour/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://vsoldatenko.fr/MonSejour/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+/* Colours from the app's tokens (Assets.xcassets/Colors): indigo accent, Standard background. */
+:root {
+  --bg: #F2F2F6; --card: #FFFFFF; --border: #E4E4EA; --ink: #11142A; --secondary: #4E5368;
+  --accent: #3854E0; --accent-soft: #E4E9FF; --hero: #1F2B86; --on-hero: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B0D18; --card: #171A2D; --border: #272B44; --ink: #EEF0F8; --secondary: #B4B9CF;
+    --accent: #7D92FF; --accent-soft: #252D5C; --hero: #26318F;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D18; --card: #171A2D; --border: #272B44; --ink: #EEF0F8; --secondary: #B4B9CF;
+  --accent: #7D92FF; --accent-soft: #252D5C; --hero: #26318F;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.lang { display: flex; gap: 4px; }
+.lang button {
+  min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--secondary); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+
+/* Opening: words and form on the left, the app on the right */
+.intro { display: grid; gap: 32px; padding: 24px 0 8px; align-items: center; }
+.eyebrow {
+  display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600;
+  padding: 6px 12px; border-radius: 8px; margin-bottom: 16px;
+}
+h1 { font-size: 36px; line-height: 1.1; letter-spacing: -0.6px; margin: 0 0 14px; }
+h1 span + span { color: var(--accent); }
+.lead { color: var(--secondary); font-size: 18px; margin: 0 0 24px; max-width: 34em; }
+.phone { justify-self: center; width: min(320px, 78vw); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 22px; }
+
+/* The form */
+.join { background: var(--hero); color: var(--on-hero); border-radius: 22px; padding: 20px; max-width: 480px; }
+.join h2 { font-size: 20px; margin: 0 0 4px; }
+.join > p { margin: 0 0 16px; opacity: .9; font-size: 15px; }
+form { display: flex; flex-direction: column; gap: 12px; }
+form p { margin: 0; }
+.group { display: flex; flex-direction: column; gap: 6px; }
+label.field { font-size: 15px; font-weight: 600; }
+input[type=email] {
+  width: 100%; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 0;
+  font: inherit; color: #11142A; background: #FFFFFF;
+}
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.consent input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.go {
+  width: 100%; min-height: 50px; border: 0; border-radius: 8px; background: #FFFFFF; color: var(--hero);
+  font: inherit; font-weight: 700; cursor: pointer; transition: transform .12s ease-out;
+}
+.go:active { transform: scale(.97); }
+a.go { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.small { font-size: 13px; opacity: .85; }
+.notice { display: none; font-size: 15px; font-weight: 600; background: #FFFFFF; color: var(--hero); border-radius: 8px; padding: 10px 12px; }
+
+/* After signing up: the card turns into a big confirmation */
+.done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px 4px 8px; }
+.done[hidden] { display: none; }
+.join.is-done { padding: 28px 24px; }
+.done .tick {
+  width: 72px; height: 72px; border-radius: 50%; background: #FFFFFF; color: var(--hero);
+  display: grid; place-items: center; flex: none;
+}
+.done .tick svg { width: 40px; height: 40px; }
+.done .step {
+  font-size: 15px; font-weight: 600; background: rgba(255,255,255,.16); border-radius: 8px; padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.done h2 { font-size: 32px; line-height: 1.1; letter-spacing: -0.5px; margin: 0; outline: none; }
+.done .what { font-size: 18px; margin: 0; max-width: 28em; }
+.done .what b { word-break: break-all; }
+.done .small { margin: 0; }
+.done .again-link {
+  min-height: 44px; padding: 0; border: 0; background: none; color: var(--on-hero); font: inherit; font-size: 15px;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .done:not([hidden]) { animation: pop .35s cubic-bezier(.23,1,.32,1); }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+}
+@media (min-width: 820px) { .done h2 { font-size: 40px; } }
+
+/* Promises */
+.promises { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.promises li {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+  font-size: 15px; font-weight: 600;
+}
+.promises li::before { content: "✓"; color: var(--accent); margin-right: 6px; }
+
+/* Screens */
+section.block { padding: 48px 0 0; }
+h3 { font-size: 26px; letter-spacing: -0.3px; line-height: 1.2; margin: 0 0 6px; }
+.sub { color: var(--secondary); margin: 0 0 20px; }
+.shots {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(240px, 64vw); gap: 12px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px;
+  scroll-padding-inline: 16px; scrollbar-width: thin;
+}
+.shots figure { margin: 0; scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+.shots figcaption { font-size: 15px; color: var(--secondary); margin-top: 8px; }
+.hint { font-size: 13px; color: var(--secondary); margin: 4px 0 0; }
+
+/* Features */
+.cards { display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+.card b { display: block; font-size: 17px; margin-bottom: 4px; }
+.card span { color: var(--secondary); font-size: 15px; }
+
+/* Closing call */
+.again { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; text-align: center; }
+.again h3 { margin-bottom: 6px; }
+.again a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px;
+  border-radius: 8px; background: var(--accent); color: #FFFFFF; font-weight: 700; text-decoration: none; margin-top: 8px;
+}
+.try { display: none; }
+.try a { background: var(--accent-soft); color: var(--accent); }
+footer { color: var(--secondary); font-size: 13px; padding: 32px 0 40px; }
+footer p { margin: 0 0 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.links a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--secondary); font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.links a:hover { color: var(--accent); }
+
+@media (min-width: 820px) {
+  .intro { grid-template-columns: 1.1fr .9fr; gap: 48px; padding-top: 40px; }
+  h1 { font-size: 52px; letter-spacing: -1px; }
+  .lead { font-size: 19px; }
+  .phone { width: 340px; }
+  .shots { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); grid-auto-columns: auto; overflow: visible; margin: 0; padding: 0; gap: 20px; }
+  .hint { display: none; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .go { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><img src="img/icon.png" alt="">MonSéjour</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <span class="eyebrow" data-t="eyebrow">Coming soon to iPhone</span>
+        <h1><span data-t="title1">Your papers in France,</span> <span data-t="title2">one step at a time</span></h1>
+        <p class="lead" data-t="lead">MonSéjour tells you when to renew your residence card, lists the papers to bring, and explains French admin in plain words. For you and your family.</p>
+
+        <section class="join" id="join" aria-labelledby="joinTitle">
+          <h2 id="joinTitle" data-t="joinTitle">Join the waitlist</h2>
+          <p data-t="joinText">Be the first to know. We’ll write once, when MonSéjour is on the App Store.</p>
+          <a class="go" id="getApp" href="#" hidden data-t="getButton">Download on the App Store</a>
+          <form id="form" method="post" target="_blank" novalidate>
+            <div class="group">
+              <label class="field" for="email" data-t="emailLabel">Your email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+            </div>
+            <input type="hidden" name="tag" id="tag" value="">
+            <label class="consent">
+              <input type="checkbox" id="consent" required>
+              <span data-t="consent">I agree to get one email about the launch. I can unsubscribe at any time.</span>
+            </label>
+            <button class="go" type="submit" id="go" data-t="button">Join the waitlist</button>
+            <p class="notice" id="notice" role="status"></p>
+            <p class="small" data-t="privacy">Your email is used only for launch news and is never shared. You’ll get a message to confirm it first.</p>
+          </form>
+          <div class="done" id="done" hidden>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="step" id="doneStep"></span>
+            <h2 id="doneTitle" tabindex="-1"></h2>
+            <p class="what" id="doneText"></p>
+            <p class="small" id="doneHint"></p>
+            <button class="again-link" type="button" id="retry"></button>
+          </div>
+        </section>
+
+        <ul class="promises">
+          <li data-t="p1">No account</li>
+          <li data-t="p2">Stays on your phone</li>
+          <li data-t="p3">8 languages</li>
+          <li data-t="p4">Official sources</li>
+        </ul>
+      </div>
+      <div class="phone"><img src="img/en-01.jpg" alt="The MonSéjour home: your card’s next step and a countdown to its end date" width="460" height="1000"></div>
+    </div>
+
+    <section class="block" aria-labelledby="seeTitle">
+      <h3 id="seeTitle" data-t="seeTitle">See what it does</h3>
+      <p class="sub" data-t="seeSub">Real screens from the app.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="img/en-02.jpg" alt="An application in progress, with the next step" width="460" height="1000"><figcaption data-t="c2">After you apply, what comes next</figcaption></figure>
+        <figure><img loading="lazy" src="img/en-08.jpg" alt="The Family tab with a partner and children" width="460" height="1000"><figcaption data-t="c8">Everyone’s papers in one place</figcaption></figure>
+        <figure><img loading="lazy" src="img/en-05.jpg" alt="First steps for moving to France" width="460" height="1000"><figcaption data-t="c5">First steps when you move</figcaption></figure>
+        <figure><img loading="lazy" src="img/en-03.jpg" alt="Student work hours left this year" width="460" height="1000"><figcaption data-t="c3">Student work hours left</figcaption></figure>
+        <figure><img loading="lazy" src="img/en-10.jpg" alt="A dictionary of French admin words" width="460" height="1000"><figcaption data-t="c10">French admin words, explained</figcaption></figure>
+        <figure><img loading="lazy" src="img/en-01.jpg" alt="The home with a countdown to the card’s end date" width="460" height="1000"><figcaption data-t="c1">Every deadline, counted down</figcaption></figure>
+      </div>
+      <p class="hint" data-t="hint">Swipe to see more</p>
+    </section>
+
+    <section class="block" aria-labelledby="whatTitle">
+      <h3 id="whatTitle" data-t="whatTitle">Made for people who moved to France</h3>
+      <p class="sub" data-t="whatSub">French admin is hard when you’re still learning French. MonSéjour keeps track and tells you what to do next.</p>
+      <div class="cards">
+        <div class="card"><b data-t="f1">Renewal reminders</b><span data-t="f1d">Your card’s end date, the right time to apply and your préfecture’s steps.</span></div>
+        <div class="card"><b data-t="f2">Papers to bring</b><span data-t="f2d">A checklist for your appointment, so nothing is missing on the day.</span></div>
+        <div class="card"><b data-t="f3">Your family too</b><span data-t="f3d">Follow your partner’s and children’s cards and passports in one place.</span></div>
+        <div class="card"><b data-t="f4">Plain-word guides</b><span data-t="f4d">Taxes, health cover, renting, work and more, with official sources.</span></div>
+        <div class="card"><b data-t="f5">Time in France</b><span data-t="f5d">Your years towards a 10-year card or French nationality, counted for you.</span></div>
+        <div class="card"><b data-t="f6">Private by design</b><span data-t="f6d">No sign-up in the app. Your answers stay on your phone.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="again">
+        <h3 data-t="againTitle">Be first when it launches</h3>
+        <p class="sub" data-t="againText">One email on launch day. Nothing else.</p>
+        <a href="#join" data-t="againButton">Join the waitlist</a>
+      </div>
+    </section>
+
+    <section class="block try" id="try">
+      <div class="again">
+        <h3 data-t="tryTitle">Can’t wait? Try it now</h3>
+        <p class="sub" data-t="tryText">The test version is open on iPhone through TestFlight, Apple’s app for trying apps before release.</p>
+        <a id="tryLink" href="#" data-t="tryButton">Get the test version</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-t="footer">Guidance, not legal advice. In English, French, Spanish, Ukrainian, Russian, Belarusian, Turkish and Chinese.</p>
+    <nav class="links" aria-label="MonSéjour">
+      <a href="/monsejour-support" data-t="supportLink">Support</a>
+      <a href="/monsejour-privacy-policy" data-t="privacyLink">Privacy policy</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+// Fill these in before you publish.
+const CONFIG = {
+  buttondown: "monsejour",   // your Buttondown username
+  // Set since 1.0 went live (6 Dec 2026): the page becomes a download page. Empty it to bring the waitlist back.
+  appStore: "https://apps.apple.com/app/id6837216227",
+  testflight: ""             // your TestFlight public link, e.g. "https://testflight.apple.com/join/XXXXXXXX"
+};
+
+const T = {
+  fr: {
+    eyebrow: "Bientôt sur iPhone",
+    title1: "Vos papiers en France,",
+    title2: "une étape à la fois",
+    lead: "MonSéjour vous dit quand renouveler votre titre de séjour, liste les papiers à apporter et explique l’administration française avec des mots simples. Pour vous et votre famille.",
+    joinTitle: "Rejoindre la liste d’attente",
+    joinText: "Soyez les premiers informés. Nous vous écrirons une fois, quand MonSéjour sera sur l’App Store.",
+    emailLabel: "Votre e-mail",
+    consent: "J’accepte de recevoir un e-mail sur le lancement. Je peux me désinscrire à tout moment.",
+    button: "Rejoindre la liste d’attente",
+    privacy: "Votre e-mail sert uniquement aux nouvelles du lancement et n’est jamais partagé. Vous recevrez d’abord un message pour le confirmer.",
+    p1: "Sans compte", p2: "Reste sur votre téléphone", p3: "8 langues", p4: "Sources officielles",
+    seeTitle: "Ce qu’elle fait",
+    seeSub: "De vrais écrans de l’app, en anglais.",
+    c2: "Après la demande, la suite", c8: "Les papiers de toute la famille", c5: "Les premières démarches en arrivant",
+    c3: "Les heures de travail étudiant restantes", c10: "Les mots de l’administration, expliqués", c1: "Chaque échéance, en compte à rebours",
+    hint: "Faites glisser pour en voir plus",
+    whatTitle: "Pensée pour ceux qui se sont installés en France",
+    whatSub: "L’administration est difficile quand on apprend encore le français. MonSéjour suit tout et vous dit quoi faire ensuite.",
+    f1: "Rappels de renouvellement", f1d: "La date de fin de votre carte, le bon moment pour demander et les étapes de votre préfecture.",
+    f2: "Papiers à apporter", f2d: "Une liste pour votre rendez-vous, pour que rien ne manque le jour J.",
+    f3: "Votre famille aussi", f3d: "Suivez les cartes et passeports de votre partenaire et de vos enfants au même endroit.",
+    f4: "Des guides en mots simples", f4d: "Impôts, santé, logement, travail et plus, avec les sources officielles.",
+    f5: "Votre temps en France", f5d: "Vos années vers une carte de 10 ans ou la nationalité française, comptées pour vous.",
+    f6: "Privée par conception", f6d: "Aucune inscription dans l’app. Vos réponses restent sur votre téléphone.",
+    againTitle: "Soyez les premiers au lancement",
+    againText: "Un e-mail le jour du lancement. Rien d’autre.",
+    againButton: "Rejoindre la liste d’attente",
+    tryTitle: "Pressé ? Essayez-la maintenant",
+    tryText: "La version de test est ouverte sur iPhone via TestFlight, l’app d’Apple pour essayer des apps avant leur sortie.",
+    tryButton: "Obtenir la version de test",
+    supportLink: "Assistance", privacyLink: "Politique de confidentialité",
+    footer: "Des repères, pas un avis juridique. En anglais, français, espagnol, ukrainien, russe, biélorusse, turc et chinois.",
+    needEmail: "Entrez une adresse e-mail valide.",
+    needConsent: "Cochez la case pour accepter l’e-mail de lancement.",
+    notReady: "Les inscriptions ouvrent bientôt.",
+    sentStep: "1 étape sur 2 faite",
+    sentTitle: "Vérifiez vos e-mails",
+    sentText: "Nous avons envoyé un message à {email}. Ouvrez-le et touchez le bouton pour confirmer. Vous serez alors sur la liste.",
+    sentTextNoEmail: "Nous vous avons envoyé un message. Ouvrez-le et touchez le bouton pour confirmer. Vous serez alors sur la liste.",
+    sentHint: "Rien reçu après quelques minutes ? Regardez dans les spams ou l’onglet Promotions.",
+    retry: "Utiliser une autre adresse",
+    confirmedStep: "C’est fait",
+    confirmedTitle: "Vous êtes sur la liste",
+    confirmedText: "Merci. Nous vous écrirons une fois, quand MonSéjour sera sur l’App Store.",
+    confirmedHint: "Vous pouvez vous désinscrire à tout moment avec le lien en bas de nos e-mails.",
+    eyebrowLive: "Disponible sur l’App Store",
+    getTitle: "Téléchargez MonSéjour",
+    getText: "Gratuite sur iPhone. Sans compte, rien à acheter.",
+    getButton: "Télécharger sur l’App Store",
+    getAgainTitle: "Quand vous voulez",
+    getAgainText: "Gratuite sur iPhone, en 8 langues."
+  },
+  en: {
+    needEmail: "Enter a valid email address.",
+    needConsent: "Tick the box to agree to the launch email.",
+    notReady: "Sign-ups open soon.",
+    sentStep: "1 of 2 steps done",
+    sentTitle: "Check your email",
+    sentText: "We sent a message to {email}. Open it and tap the button to confirm. Then you’re on the list.",
+    sentTextNoEmail: "We sent you a message. Open it and tap the button to confirm. Then you’re on the list.",
+    sentHint: "Nothing after a few minutes? Look in your spam or promotions folder.",
+    retry: "Use a different email",
+    confirmedStep: "All done",
+    confirmedTitle: "You’re on the list",
+    confirmedText: "Thank you. We’ll write once, when MonSéjour is on the App Store.",
+    confirmedHint: "You can unsubscribe at any time with the link at the bottom of our emails.",
+    eyebrowLive: "Now on the App Store",
+    getTitle: "Get MonSéjour",
+    getText: "Free on iPhone. No account, nothing to buy.",
+    getAgainTitle: "Ready when you are",
+    getAgainText: "Free on iPhone, in 8 languages."
+  }
+};
+// Keep the English text from the page.
+document.querySelectorAll("[data-t]").forEach(el => { T.en[el.dataset.t] = el.textContent; });
+
+// Launched: the waitlist card becomes a download card, and every button goes to the App Store.
+if (CONFIG.appStore) {
+  const rekey = (sel, key) => { const el = document.querySelector(sel); if (el) el.dataset.t = key; };
+  rekey('[data-t="eyebrow"]', "eyebrowLive");
+  rekey('[data-t="joinTitle"]', "getTitle");
+  rekey('[data-t="joinText"]', "getText");
+  rekey('[data-t="againTitle"]', "getAgainTitle");
+  rekey('[data-t="againText"]', "getAgainText");
+  const again = document.querySelector('[data-t="againButton"]');
+  again.dataset.t = "getButton"; again.href = CONFIG.appStore;
+  const get = document.getElementById("getApp");
+  get.href = CONFIG.appStore; get.hidden = false;
+  document.getElementById("form").remove();
+  document.getElementById("notice")?.remove();
+  document.getElementById("try").remove();
+}
+let lang = (navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en";
+try { const saved = localStorage.getItem("ms-lang"); if (saved === "fr" || saved === "en") lang = saved; } catch (e) {}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = T[l][el.dataset.t]; if (v) el.textContent = v; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  if (notice && notice.dataset.key) notice.textContent = T[l][notice.dataset.key];
+  if (doneState) fillDone();
+  try { localStorage.setItem("ms-lang", l); } catch (e) {}
+}
+
+const form = document.getElementById("form");
+const notice = document.getElementById("notice");
+const join = document.getElementById("join");
+const done = document.getElementById("done");
+// Problems with the form stay a short line under the button.
+function say(key) { notice.dataset.key = key; notice.textContent = T[lang][key]; notice.style.display = "block"; }
+
+// "sent" (check your email) or "confirmed" (back from the confirmation link): the whole card changes.
+let doneState = null, doneEmail = "";
+function fillDone() {
+  const t = T[lang], s = doneState;
+  document.getElementById("doneStep").textContent = t[s + "Step"];
+  document.getElementById("doneTitle").textContent = t[s + "Title"];
+  const text = document.getElementById("doneText");
+  text.textContent = "";
+  if (s === "sent" && doneEmail) {
+    const [before, after] = t.sentText.split("{email}");
+    const b = document.createElement("b"); b.textContent = doneEmail;
+    text.append(before, b, after);
+  } else {
+    text.textContent = s === "sent" ? t.sentTextNoEmail : t.confirmedText;
+  }
+  document.getElementById("doneHint").textContent = t[s + "Hint"];
+  const retry = document.getElementById("retry");
+  retry.textContent = t.retry;
+  retry.hidden = s !== "sent";
+}
+function showDone(state, email) {
+  doneState = state; doneEmail = email || "";
+  fillDone();
+  notice.style.display = "none"; delete notice.dataset.key;
+  form.hidden = true;
+  document.getElementById("joinTitle").hidden = true;
+  join.querySelector(":scope > p").hidden = true;
+  join.classList.add("is-done");
+  done.hidden = false;
+  join.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  document.getElementById("doneTitle").focus({ preventScroll: true });
+}
+function hideDone() {
+  doneState = null;
+  done.hidden = true;
+  form.hidden = false;
+  document.getElementById("joinTitle").hidden = false;
+  join.querySelector(":scope > p").hidden = false;
+  join.classList.remove("is-done");
+  document.getElementById("email").focus();
+}
+document.getElementById("retry").addEventListener("click", hideDone);
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(lang);
+
+// Which post brought them: add ?src=instagram or ?src=tiktok to the link in your bio.
+const params = new URLSearchParams(location.search);
+const src = (params.get("src") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
+const tag = document.getElementById("tag");
+if (tag && src) tag.value = "from-" + src.toLowerCase();
+else if (tag) tag.remove();
+
+// Buttondown sends people back here after they confirm (Settings › Subscribing › After confirming).
+if (params.has("confirmed") && !CONFIG.appStore) showDone("confirmed");
+
+if (CONFIG.testflight && !CONFIG.appStore) {
+  document.getElementById("try").style.display = "block";
+  document.getElementById("tryLink").href = CONFIG.testflight;
+}
+
+if (form) form.addEventListener("submit", e => {
+  const email = document.getElementById("email");
+  if (!email.checkValidity() || !email.value) { e.preventDefault(); say("needEmail"); email.focus(); return; }
+  if (!document.getElementById("consent").checked) { e.preventDefault(); say("needConsent"); return; }
+  if (!CONFIG.buttondown) { e.preventDefault(); say("notReady"); return; }
+  form.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(CONFIG.buttondown);
+  const used = email.value.trim();
+  setTimeout(() => { showDone("sent", used); form.reset(); }, 300);
+});
+</script>
+</body>
+</html>
