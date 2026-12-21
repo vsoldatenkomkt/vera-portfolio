@@ -19,9 +19,9 @@
   var IS_LIVE = /(^|\.)vsoldatenko\.fr$/.test(location.hostname);
 
   var TEXT = {
-    en: { title: 'Download my CV', intro: 'Choose the language, then the download starts.', cvLang: 'CV language', langFr: 'French', langEn: 'English', submit: 'Download CV', cancel: 'Cancel' },
-    fr: { title: 'Télécharger mon CV', intro: 'Choisissez la langue, puis le téléchargement démarre.', cvLang: 'Langue du CV', langFr: 'Français', langEn: 'Anglais', submit: 'Télécharger le CV', cancel: 'Annuler' },
-    ru: { title: 'Скачать моё резюме', intro: 'Выберите язык, и загрузка начнётся.', cvLang: 'Язык резюме', langFr: 'Французский', langEn: 'Английский', submit: 'Скачать резюме', cancel: 'Отмена' }
+    en: { title: 'Download my CV', intro: 'Choose the language, then the download starts.', cvLang: 'CV language', langFr: 'French', langEn: 'English', langRu: 'Russian', submit: 'Download CV', cancel: 'Cancel' },
+    fr: { title: 'Télécharger mon CV', intro: 'Choisissez la langue, puis le téléchargement démarre.', cvLang: 'Langue du CV', langFr: 'Français', langEn: 'Anglais', langRu: 'Russe', submit: 'Télécharger le CV', cancel: 'Annuler' },
+    ru: { title: 'Скачать моё резюме', intro: 'Выберите язык, и загрузка начнётся.', cvLang: 'Язык резюме', langFr: 'Французский', langEn: 'Английский', langRu: 'Русский', submit: 'Скачать резюме', cancel: 'Отмена' }
   };
 
   var CSS =
@@ -32,6 +32,7 @@
     '.cv-form-intro{margin:0 0 18px;font-size:14px;color:var(--color-text-muted)}' +
     '.cv-form-lang{margin:0 0 18px;padding:0;border:0}' +
     '.cv-form-lang legend{padding:0;margin:0 0 8px;font-size:13px;font-weight:600}' +
+    '.cv-form-lang label[hidden]{display:none}' +
     '.cv-form-lang label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 18px 0 0;font-weight:400;font-size:15px;cursor:pointer}' +
     '.cv-form-lang input{display:inline-block;width:auto;margin:0;accent-color:var(--color-accent)}' +
     '.cv-form-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}' +
@@ -63,7 +64,7 @@
     a.remove();
   }
 
-  var overlay, form, title, intro, langLegend, langFrLabel, langEnLabel, submitBtn, cancelBtn;
+  var overlay, form, title, intro, langLegend, langFrLabel, langEnLabel, langRuLabel, ruOpt, submitBtn, cancelBtn;
   var pendingLink = null;
   var lastFocus = null;
 
@@ -82,6 +83,7 @@
         '<fieldset class="cv-form-lang"><legend></legend>' +
           '<label><input type="radio" name="cv-lang" value="fr"><span data-cv-lang-fr></span></label>' +
           '<label><input type="radio" name="cv-lang" value="en"><span data-cv-lang-en></span></label>' +
+          '<label data-cv-ru-opt><input type="radio" name="cv-lang" value="ru"><span data-cv-lang-ru></span></label>' +
         '</fieldset>' +
         '<div class="cv-form-actions">' +
           '<button type="button" class="btn btn-secondary" data-cv-cancel></button>' +
@@ -96,6 +98,8 @@
     langLegend = form.querySelector('legend');
     langFrLabel = form.querySelector('[data-cv-lang-fr]');
     langEnLabel = form.querySelector('[data-cv-lang-en]');
+    langRuLabel = form.querySelector('[data-cv-lang-ru]');
+    ruOpt = form.querySelector('[data-cv-ru-opt]');
     submitBtn = form.querySelector('[data-cv-submit]');
     cancelBtn = form.querySelector('[data-cv-cancel]');
 
@@ -119,9 +123,11 @@
     langLegend.textContent = t.cvLang;
     langFrLabel.textContent = t.langFr;
     langEnLabel.textContent = t.langEn;
+    langRuLabel.textContent = t.langRu;
+    ruOpt.hidden = !link.hasAttribute('data-cv-ru');   // the Russian CV is offered only where the link has one
     submitBtn.textContent = t.submit;
     cancelBtn.textContent = t.cancel;
-    var checked = form.querySelector('input[name="cv-lang"][value="' + (currentLang() === 'fr' ? 'fr' : 'en') + '"]');
+    var checked = form.querySelector('input[name="cv-lang"][value="' + (currentLang() === 'ru' && link.hasAttribute('data-cv-ru') ? 'ru' : currentLang() === 'fr' ? 'fr' : 'en') + '"]');
     checked.checked = true;
     pendingLink = link;
     lastFocus = document.activeElement;
@@ -140,7 +146,7 @@
     var link = pendingLink;
     if (!link) return;
     var picked = form.querySelector('input[name="cv-lang"]:checked');
-    var href = link.getAttribute(picked && picked.value === 'en' ? 'data-cv-en' : 'data-cv-fr');
+    var href = link.getAttribute('data-cv-' + (picked ? picked.value : 'en'));
     close();
     startDownload(href);
   }

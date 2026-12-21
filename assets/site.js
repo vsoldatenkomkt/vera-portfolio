@@ -1,40 +1,45 @@
 /* Vera Soldatenko · site script. Language, hero typewriter, lanyard badge. */
 const WORD_COLOURS = ['--w1', '--w2', '--w3', '--w4', '--w5', '--w6'];
-// English first; French only when the visitor picked it or their browser's first language is French
-let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {} return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; })();
+// English first; French or Russian only when the visitor picked it or their browser's first language is French or Russian
+let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en' || s === 'ru') return s; } catch (e) {} const b = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^fr\b/i.test(b) ? 'fr' : /^ru\b/i.test(b) ? 'ru' : 'en'; })();
+const LK = { en: 'En', fr: 'Fr', ru: 'Ru' };   // dataset suffixes: data-alt-ru -> dataset.altRu
+const LOCALE = { en: 'en-GB', fr: 'fr-FR', ru: 'ru-RU' };
+const pick = (en, fr, ru) => lang === 'fr' ? fr : lang === 'ru' ? ru : en;
+const setL = (el, en, fr, ru) => { el.dataset.en = en; el.dataset.fr = fr; el.dataset.ru = ru; el.textContent = el.dataset[lang]; };
+const ruPlural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 
 // ---------- cover: a different issue on every visit, one per speciality (same photo) ----------
 (function () {
   const issues = [
-    { no: 27, of: ['of', 'de la'], word: ['coherence', 'cohérence'], tag: ['The omnichannel issue', 'Le numéro omnicanal'] },
-    { no: 14, of: ['of', 'de la'], word: ['precision', 'précision'], tag: ['The analytics issue', 'Le numéro data'] },
-    { no: 31, of: ['of', "de l'"], word: ['listening', 'écoute'], tag: ['The consumer issue', 'Le numéro consommateurs'] },
-    { no: 22, of: ['of', "de l'"], word: ['identity', 'identité'], tag: ['The brand issue', 'Le numéro marque'] },
-    { no: 18, of: ['of', 'du'], word: ['detail', 'détail'], tag: ['The content issue', 'Le numéro contenu'] },
-    { no: 9, of: ['of', 'du'], word: ['timing', 'timing'], tag: ['The campaign issue', 'Le numéro campagnes'] }
+    { no: 27, of: ['of', 'de la', ''], word: ['coherence', 'cohérence', 'согласованности'], tag: ['The omnichannel issue', 'Le numéro omnicanal', 'Выпуск об омниканальности'] },
+    { no: 14, of: ['of', 'de la', ''], word: ['precision', 'précision', 'точности'], tag: ['The analytics issue', 'Le numéro data', 'Выпуск об аналитике'] },
+    { no: 31, of: ['of', "de l'", ''], word: ['listening', 'écoute', 'внимания'], tag: ['The consumer issue', 'Le numéro consommateurs', 'Выпуск о потребителях'] },
+    { no: 22, of: ['of', "de l'", ''], word: ['identity', 'identité', 'идентичности'], tag: ['The brand issue', 'Le numéro marque', 'Выпуск о бренде'] },
+    { no: 18, of: ['of', 'du', ''], word: ['detail', 'détail', 'детали'], tag: ['The content issue', 'Le numéro contenu', 'Выпуск о контенте'] },
+    { no: 9, of: ['of', 'du', ''], word: ['timing', 'timing', 'тайминга'], tag: ['The campaign issue', 'Le numéro campagnes', 'Выпуск о кампаниях'] }
   ];
   const no = document.getElementById('cvNo'); if (!no) return;
   let prev = -1; try { prev = +sessionStorage.getItem('cv-issue'); } catch (e) {}
   let k = Math.floor(Math.random() * issues.length);
   if (k === prev) k = (k + 1 + Math.floor(Math.random() * (issues.length - 1))) % issues.length;   // never the same issue twice in a row
   try { sessionStorage.setItem('cv-issue', k); } catch (e) {}
-  const x = issues[k], set = (id, [en, fr]) => { const el = document.getElementById(id); if (el) { el.dataset.en = en; el.dataset.fr = fr; } };
+  const x = issues[k], set = (id, [en, fr, ru]) => { const el = document.getElementById(id); if (el) { el.dataset.en = en; el.dataset.fr = fr; el.dataset.ru = ru; } };
   no.textContent = 'Nº ' + x.no; set('cvOf', x.of); set('cvWord', x.word); set('cvTag', x.tag);
 })();
 
 // ---------- language ----------
-const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et analyse consommateur' };
+const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et analyse consommateur', ru: 'Вера Солдатенко · Омниканальный маркетинг и аналитика потребителей' };
 function relabel() {
   document.documentElement.lang = lang;
   document.title = TITLES[lang];
-  document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang]);
+  document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang] ?? el.dataset.en);
   document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.langBtn === lang));
   resetTyping();
-  document.querySelectorAll('[data-alt-en]').forEach(el => el.alt = el.dataset['alt' + (lang === 'fr' ? 'Fr' : 'En')]);
-  document.querySelectorAll('a[data-cv-en][data-cv-fr]').forEach(a => a.setAttribute('href', a.dataset[lang === 'fr' ? 'cvFr' : 'cvEn']));   // the CV in the page's language, even without the picker
+  document.querySelectorAll('[data-alt-en]').forEach(el => el.alt = el.dataset['alt' + LK[lang]] ?? el.dataset.altEn);
+  document.querySelectorAll('a[data-cv-en][data-cv-fr]').forEach(a => a.setAttribute('href', a.dataset['cv' + LK[lang]] || a.dataset.cvEn));   // the CV in the page's language, even without the picker
   if (lastCounts) showCounts(lastCounts);
   const m = document.getElementById('cvMonth');   // cover date: always the current month
-  if (m) m.textContent = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date());
+  if (m) m.textContent = new Intl.DateTimeFormat(LOCALE[lang], { month: 'long', year: 'numeric' }).format(new Date()).replace(/\s?г\.$/, '');
 }
 
 // ---------- "See my journey": a plain link that glides down to the next section ----------
@@ -60,7 +65,7 @@ document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('cl
 }));
 
 // ---------- hero typewriter: "Every channel, one ___" ----------
-const words = { en: ['experience', 'brand', 'story', 'voice', 'promise'], fr: ['expérience', 'marque', 'histoire', 'voix', 'promesse'] };
+const words = { en: ['experience', 'brand', 'story', 'voice', 'promise'], fr: ['expérience', 'marque', 'histoire', 'voix', 'promesse'], ru: ['опыт', 'бренд', 'сюжет', 'голос', 'посыл'] };
 const tw = document.getElementById('tw');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let wi = 0, ci = 0, del = false, tmr = 0;
@@ -91,7 +96,7 @@ function showCounts(d) {
   ['visits', 'follows'].forEach(k => {
     if (!Number.isFinite(d[k])) return;
     const el = document.querySelector(`[data-count="${k}"]`);
-    if (el) el.textContent = d[k].toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+    if (el) el.textContent = d[k].toLocaleString(LOCALE[lang]);
   });
 }
 // only the live site counts visits and follows; previews and local copies just read the totals
@@ -108,7 +113,7 @@ function paintFollow() {
   pcFollow.classList.toggle('on', on);
   document.getElementById('pcFollowIco').textContent = on ? '✓' : '+';
   const t = document.getElementById('pcFollowTxt');
-  t.dataset.en = on ? 'Subscribed' : 'Subscribe'; t.dataset.fr = on ? 'Abonné·e' : "S'abonner"; t.textContent = t.dataset[lang];
+  setL(t, on ? 'Subscribed' : 'Subscribe', on ? 'Abonné·e' : "S'abonner", on ? 'Вы подписаны' : 'Подписаться');
 }
 if (pcFollow) pcFollow.addEventListener('click', () => {
   if (store.get('followed') === '1') return;   // one follow per browser
@@ -122,7 +127,7 @@ function setFlip(on) {
   document.getElementById('cvBack').inert = !on;
   cvTurn.setAttribute('aria-pressed', on);
   const t = document.getElementById('cvTurnTxt');
-  t.dataset.en = on ? 'Back to the cover' : 'Turn the page'; t.dataset.fr = on ? 'Retour à la couverture' : 'Tourner la page'; t.textContent = t.dataset[lang];
+  setL(t, on ? 'Back to the cover' : 'Turn the page', on ? 'Retour à la couverture' : 'Tourner la page', on ? 'Назад к обложке' : 'Перевернуть страницу');
 }
 if (cvFlip && cvTurn) {
   cvFlip.addEventListener('click', () => setFlip(!cvFlip.classList.contains('flipped')));
@@ -151,16 +156,17 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   // Belarus is where the route starts (always shown); the three tabs are Canada, Milan, France (tab n = stop n + 1)
   // each stop has one or more places where she lived, studied or worked, joined in order by the route
   const STOPS = [
-    { key: 'by', iso: '112', pin: '#E0559A', places: [{ at: [27.9, 53.6], en: 'Belarus', fr: 'Bélarus', side: 'l' }] },
-    { key: 'ca', iso: '124', pin: '#3C8DEB', places: [{ at: [-75.70, 45.42], en: 'Ottawa', fr: 'Ottawa', side: 'r' }, { at: [-79.38, 43.65], en: 'Toronto', fr: 'Toronto', side: 'l' }] },
-    { key: 'it', iso: '380', pin: '#8B6CF0', places: [{ at: [9.19, 45.46], en: 'Milan', fr: 'Milan', side: 'r' }] },
-    { key: 'fr', iso: '250', pin: '#E0B400', places: [{ at: [0.2, 45.4], en: 'France', fr: 'France', side: 'l' }] }
+    { key: 'by', iso: '112', pin: '#E0559A', places: [{ at: [27.9, 53.6], en: 'Belarus', fr: 'Bélarus', ru: 'Беларусь', side: 'l' }] },
+    { key: 'ca', iso: '124', pin: '#3C8DEB', places: [{ at: [-75.70, 45.42], en: 'Ottawa', fr: 'Ottawa', ru: 'Оттава', side: 'r' }, { at: [-79.38, 43.65], en: 'Toronto', fr: 'Toronto', ru: 'Торонто', side: 'l' }] },
+    { key: 'it', iso: '380', pin: '#8B6CF0', places: [{ at: [9.19, 45.46], en: 'Milan', fr: 'Milan', ru: 'Милан', side: 'r' }] },
+    { key: 'fr', iso: '250', pin: '#E0B400', places: [{ at: [0.2, 45.4], en: 'France', fr: 'France', ru: 'Франция', side: 'l' }] }
   ];
   // places visited on trips: small open dots, name on hover, listed under the chapters
   // "Hidden hobby": cities she has travelled to, shown on their own when the button is pressed
   const TRIPS = [[27.56, 53.90, 'Minsk'], [-75.70, 45.42, 'Ottawa'], [-79.30, 43.45, 'Toronto & Niagara Falls', 'Toronto & chutes du Niagara'], [-71.21, 46.81, 'Quebec City', 'Québec'],
     [-74.01, 40.71, 'New York'], [2.25, 48.83, 'Paris & Versailles'], [0.69, 47.39, 'Tours'], [-0.58, 44.84, 'Bordeaux'], [4.84, 45.76, 'Lyon'], [6.13, 46.05, 'Annecy & Geneva', 'Annecy & Genève'],
     [12.50, 41.90, 'Rome'], [12.33, 45.44, 'Venice', 'Venise'], [11.26, 43.77, 'Florence'], [10.33, 44.80, 'Parma', 'Parme'], [16.37, 48.21, 'Vienna', 'Vienne'], [13.04, 47.81, 'Salzburg', 'Salzbourg']];
+  const TRIPS_RU = ['Минск', 'Оттава', 'Торонто и Ниагарский водопад', 'Квебек', 'Нью-Йорк', 'Париж и Версаль', 'Тур', 'Бордо', 'Лион', 'Анси и Женева', 'Рим', 'Венеция', 'Флоренция', 'Парма', 'Вена', 'Зальцбург'];
   const story = document.getElementById('jmStory'), travel = document.getElementById('jmTravel'), hobby = document.getElementById('jmHobby'), hobbyTxt = document.getElementById('jmHobbyTxt');
   const jmap = document.getElementById('jmap'), hobbyIco = document.getElementById('jmHobbyIco');
   if (hobby) hobby.addEventListener('click', () => {
@@ -171,7 +177,7 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
       hobby.setAttribute('aria-pressed', on); svg.classList.toggle('trips', on); jmap.classList.toggle('expanded', on);
       story.hidden = on; travel.hidden = !on;
       hobbyIco.innerHTML = on ? '←' : '<svg class="ic-plus" viewBox="0 0 16 16" focusable="false"><path d="M8 3v10M3 8h10"/></svg>';
-      hobbyTxt.dataset.en = on ? 'Back to my story' : 'Hidden hobby'; hobbyTxt.dataset.fr = on ? 'Retour à mon parcours' : 'Passion cachée'; hobbyTxt.textContent = hobbyTxt.dataset[lang];
+      setL(hobbyTxt, on ? 'Back to my story' : 'Hidden hobby', on ? 'Retour à mon parcours' : 'Passion cachée', on ? 'Назад к моей истории' : 'Тайное увлечение');
       svg.querySelectorAll('.jm-trip.show').forEach(g => g.classList.remove('show'));
       // the city count runs up from 0 when the hobby opens
       const cnt = document.getElementById('jmCount');
@@ -238,7 +244,7 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
       const [x, y] = tp[n], near = Math.min(...tp.filter((_, m) => m !== n).map(([a, b]) => Math.hypot(a - x, b - y)));
       const g = el('g', { class: 'jm-trip', transform: `translate(${x} ${y})`, style: `--i:${n}` });
       const label = el('text', { y: -12, 'text-anchor': 'middle' });
-      label.textContent = lang === 'fr' ? fr : en; label.dataset.en = en; label.dataset.fr = fr;
+      setL(label, en, fr, TRIPS_RU[n]);
       g.append(el('circle', { class: 'hit', r: Math.max(5, Math.min(14, near / 2)) }), el('circle', { class: 'pt', r: 5 }), label); svg.append(g);
       // touch screens: tap a point to show its name
       g.addEventListener('click', () => { const was = g.classList.contains('show'); svg.querySelectorAll('.jm-trip.show').forEach(o => o.classList.remove('show')); g.classList.toggle('show', !was); });
@@ -248,7 +254,7 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
       g.dataset.stop = p.stop;
       g.append(el('circle', { class: 'halo', r: 7 }), el('circle', { class: 'dot', r: 7 }));
       const r = p.side === 'r', t = el('text', { x: r ? 14 : -14, y: p.en === 'Milan' ? 20 : -10, 'text-anchor': r ? 'start' : 'end' });
-      t.textContent = p[lang]; t.dataset.en = p.en; t.dataset.fr = p.fr;
+      setL(t, p.en, p.fr, p.ru);
       g.append(t); g.addEventListener('click', () => pick(Math.max(0, p.stop - 1)));
       svg.append(g); pins.push(g);
     });
@@ -388,8 +394,8 @@ document.querySelectorAll('.sk-rail').forEach(rail => {
   if (!tabs.length || tabs.length !== panels.length) return;
   const STAR = '<svg viewBox="0 0 23 22" aria-hidden="true" focusable="false"><path d="M12 0c1.3 7 4.1 9.7 11 11-6.9 1.3-9.7 4.1-11 11-1.3-6.9-4.1-9.7-11-11 6.9-1.3 9.7-4 11-11z"/></svg>';
   const PTS = [[15, 44], [45, 22], [82, 56], [40, 118], [80, 158], [26, 206]];   // star centres: x in %, y in px (a winding path, after Vera's sketch)
-  const T = { en: { open: 'See the project', close: 'Close', swipe: 'Tap a star or swipe' }, fr: { open: 'Voir le projet', close: 'Fermer', swipe: 'Touchez une étoile ou faites glisser' } };
-  const tx = (el, k) => { el.dataset.en = T.en[k]; el.dataset.fr = T.fr[k]; el.textContent = T[lang] ? T[lang][k] : T.fr[k]; };
+  const T = { en: { open: 'See the project', close: 'Close', swipe: 'Tap a star or swipe' }, fr: { open: 'Voir le projet', close: 'Fermer', swipe: 'Touchez une étoile ou faites glisser' }, ru: { open: 'Посмотреть проект', close: 'Закрыть', swipe: 'Нажмите на звезду или проведите пальцем' } };
+  const tx = (el, k) => setL(el, T.en[k], T.fr[k], T.ru[k]);
   const clean = el => { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); return el; };
 
   const m = document.createElement('div'); m.className = 'skm';
@@ -517,7 +523,8 @@ document.querySelectorAll('.yt[data-yt]').forEach(b => b.addEventListener('click
 (() => {
   const decks = [...document.querySelectorAll('.sk-deck')]; if (!decks.length || !window.HTMLDialogElement) return;
   const T = { en: { open: 'Enlarge slide', prev: 'Previous slide', next: 'Next slide', close: 'Close', turn: 'Turn your phone sideways to read the slides' },
-              fr: { open: 'Agrandir la diapositive', prev: 'Diapositive précédente', next: 'Diapositive suivante', close: 'Fermer', turn: 'Tournez votre téléphone pour lire les diapositives' } };
+              fr: { open: 'Agrandir la diapositive', prev: 'Diapositive précédente', next: 'Diapositive suivante', close: 'Fermer', turn: 'Tournez votre téléphone pour lire les diapositives' },
+              ru: { open: 'Увеличить слайд', prev: 'Предыдущий слайд', next: 'Следующий слайд', close: 'Закрыть', turn: 'Поверните телефон горизонтально, чтобы читать слайды' } };
   const t = k => (T[lang] || T.fr)[k];
   const lb = document.createElement('dialog'); lb.className = 'lb';
   lb.innerHTML = '<button type="button" class="lb-x">✕</button><figure class="lb-fig"><img class="lb-img" alt=""></figure>'
@@ -587,7 +594,7 @@ document.querySelectorAll('.dlg-cert-btn').forEach(b => {
   dlg.addEventListener('close', () => set(false));
 });
 // aria-labels that follow the language
-const ariaLang = () => document.querySelectorAll('[data-aria-en][data-aria-fr]').forEach(el => el.setAttribute('aria-label', el.dataset['aria' + (document.documentElement.lang === 'fr' ? 'Fr' : 'En')]));
+const ariaLang = () => document.querySelectorAll('[data-aria-en][data-aria-fr]').forEach(el => el.setAttribute('aria-label', el.dataset['aria' + LK[lang]] ?? el.dataset.ariaEn));
 ariaLang(); document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => setTimeout(ariaLang)));
 
 // ---------- "See the proof" links: open the right Work chapter (and example), then glide to it ----------
@@ -613,7 +620,7 @@ document.querySelectorAll('.see-link[data-tab],.sx-link[data-tab]').forEach(a =>
     fs.forEach(g => g.setAttribute('aria-pressed', g === f));
     items.forEach(it => { const on = k === 'all' || it.dataset.t === k; it.hidden = !on; c += on; });
     n.textContent = c; order();
-    const w = n.nextElementSibling; if (w) { w.dataset.en = c === 1 ? 'skill' : 'skills'; w.dataset.fr = c === 1 ? 'compétence' : 'compétences'; w.textContent = w.dataset[document.documentElement.lang === 'en' ? 'en' : 'fr']; }
+    const w = n.nextElementSibling; if (w) { setL(w, c === 1 ? 'skill' : 'skills', c === 1 ? 'compétence' : 'compétences', ruPlural(c, ['навык', 'навыка', 'навыков'])); }
   }));
 })();
 // ---------- career timeline (year grid): click a bar to fade in its story; "What happened next?" walks through them in order ----------
@@ -656,12 +663,17 @@ document.querySelectorAll('.see-link[data-tab],.sx-link[data-tab]').forEach(a =>
   label();
 })();
 // ---------- references: kept in English; the link swaps in the French translation and back ----------
-document.querySelectorAll('.rf-tr').forEach(b => b.addEventListener('click', () => {
-  const on = b.getAttribute('aria-pressed') !== 'true', f = b.closest('.rf');
-  b.setAttribute('aria-pressed', on);
+// the Russian page shows the Russian translation instead of the French one
+const rfShow = b => {
+  const on = b.getAttribute('aria-pressed') === 'true', f = b.closest('.rf');
   f.querySelectorAll('.rf-en').forEach(e => { e.hidden = on; });
-  f.querySelectorAll('.rf-fr').forEach(e => { e.hidden = !on; });
+  f.querySelectorAll('.rf-fr').forEach(e => { e.hidden = !on || lang === 'ru'; });
+  f.querySelectorAll('.rf-ru').forEach(e => { e.hidden = !on || lang !== 'ru'; });
+};
+document.querySelectorAll('.rf-tr').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); rfShow(b);
 }));
+document.querySelectorAll('[data-lang-btn]').forEach(l => l.addEventListener('click', () => setTimeout(() => document.querySelectorAll('.rf-tr').forEach(rfShow))));
 // references: the full letter excerpt opens under the highlights
 document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', () => {
   const on = b.getAttribute('aria-expanded') !== 'true';
@@ -779,7 +791,7 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
     clearTimeout(hideT);
     if (cur && cur !== c) cur.classList.remove('on');
     cur = c; c.classList.add('on');
-    tip.textContent = c.dataset[document.documentElement.lang === 'en' ? 'tipEn' : 'tipFr'];
+    tip.textContent = c.dataset['tip' + LK[lang]] ?? c.dataset.tipEn;
     tip.hidden = false; place(c);
     requestAnimationFrame(() => tip.classList.add('on'));
   };
@@ -819,10 +831,10 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches, E='cubic-bezier(.2,.7,.2,1)';
   let n=0, z=0, cur=null, t1=0, t2=0;
   document.documentElement.classList.add('js-cam');
-  const say=(en,fr)=>{live.textContent=lang==='fr'?fr:en;};
-  const label=(el,en,fr)=>{el.dataset.en=en;el.dataset.fr=fr;el.textContent=el.dataset[lang];};
+  const say=(en,fr,ru)=>{live.textContent=pick(en,fr,ru);};
+  const label=(el,en,fr,ru)=>setL(el,en,fr,ru);
   const count=()=>{const k=pols.length-n;num.textContent=k;
-    label(left,k===0?'All photos printed':k+(k===1?' photo left':' photos left'),k===0?'Toutes les photos sont sorties':k+(k===1?' photo restante':' photos restantes'));};
+    label(left,k===0?'All photos printed':k+(k===1?' photo left':' photos left'),k===0?'Toutes les photos sont sorties':k+(k===1?' photo restante':' photos restantes'),k===0?'Все фото напечатаны':'Осталось '+k+' фото');};
   const top=p=>{p.style.zIndex=++z;board.classList.add('has');};
   const empty=()=>{pols.forEach(p=>{p.classList.add('pol-wait');p.classList.remove('pol-dev','pol-on');p.style.zIndex='';});board.classList.remove('has');z=0;};
   empty();
@@ -832,10 +844,10 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
     t2=setTimeout(()=>{c.style.transition='';c.style.transformOrigin='';p.classList.remove('pol-dev','pol-on');},470);};
   const shoot=()=>{
     land();
-    if(n>=pols.length){ empty(); n=0; count(); say('New film loaded.','Nouvelle pellicule.'); return; }
+    if(n>=pols.length){ empty(); n=0; count(); say('New film loaded.','Nouvelle pellicule.','Новая плёнка заряжена.'); return; }
     board.classList.add('has'); // phones keep the board folded until the first photo, so it opens before the print is measured
     const p=pols[n++]; count();
-    const t=p.querySelector('.pol-cap').textContent; say(`Photo ${n} of ${pols.length}: ${t}`,`Photo ${n} sur ${pols.length}\u00a0: ${t}`);
+    const t=p.querySelector('.pol-cap').textContent; say(`Photo ${n} of ${pols.length}: ${t}`,`Photo ${n} sur ${pols.length}\u00a0: ${t}`,`Фото ${n} из ${pols.length}. ${t}`);
     if(still()){ p.classList.remove('pol-wait'); top(p); return; }
     cam.classList.remove('flash'); void cam.offsetWidth; cam.classList.add('flash');
     const c=p.querySelector('.pol-card'), r=c.getBoundingClientRect(), s0=slot.getBoundingClientRect();
@@ -866,7 +878,7 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
       toast.className = 'mail-toast'; toast.setAttribute('role', 'status');
       document.body.appendChild(toast);
     }
-    toast.textContent = lang === 'fr' ? 'Adresse e-mail copiée' : 'Email address copied';
+    toast.textContent = pick('Email address copied', 'Adresse e-mail copiée', 'Адрес почты скопирован');
     toast.classList.add('on');
     clearTimeout(hideT); hideT = setTimeout(() => toast.classList.remove('on'), 2600);
   }
@@ -882,7 +894,8 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
   }
   links.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    const addr = ['portfolio.vs.contact', 'icloud.com'].join('@');
+    // the Russian page gives the Yandex address, which reads as local to recruiters in Russian-speaking countries
+    const addr = lang === 'ru' ? ['vera.soldatenka', 'yandex.ru'].join('@') : ['portfolio.vs.contact', 'icloud.com'].join('@');
     copy(addr).then(note, () => {});
     location.href = 'mailto:' + addr;
   }));
@@ -912,8 +925,7 @@ document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', (
   const ul = b.closest('ul'), lab = b.querySelector('span'), n = ul.querySelectorAll('.sx-fw-x').length;
   const set = open => {
     ul.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
-    lab.dataset.en = open ? 'Show fewer' : '+' + n + ' more'; lab.dataset.fr = open ? 'Moins' : '+' + n + ' autres';
-    lab.textContent = lab.dataset[document.documentElement.lang === 'en' ? 'en' : 'fr'];
+    setL(lab, open ? 'Show fewer' : '+' + n + ' more', open ? 'Moins' : '+' + n + ' autres', open ? 'Свернуть' : 'Ещё ' + n);
   };
   b.addEventListener('click', () => set(!ul.classList.contains('open')));
 })();

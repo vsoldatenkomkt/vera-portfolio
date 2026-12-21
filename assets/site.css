@@ -35,7 +35,7 @@ img{max-width:100%}
 /* logo on the left, everything else grouped on the right: text links, then soft contact bubbles, then language */
 .head-in{display:flex;align-items:center;padding-top:var(--s-4);padding-bottom:var(--s-4)}
 .nav{margin-left:auto}
-.head-end{display:flex;align-items:center;gap:var(--s-4);margin-left:var(--s-6)}
+.head-end{display:flex;align-items:center;gap:var(--s-4);margin-left:var(--s-5)}
 @media (max-width:767px){
   .head-in{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo end" "nav nav";row-gap:var(--s-1);padding-top:var(--s-3);padding-bottom:var(--s-2)}
   .head-in .logo{grid-area:logo;justify-self:start}.head-end{grid-area:end;gap:var(--s-3);margin-left:0}
@@ -125,6 +125,7 @@ section[id]{scroll-margin-top:var(--head-h)}
 .jm-step span,.sk-tab span{display:inline-grid}
 .jm-step span::after,.sk-tab span::after{content:attr(data-en);grid-area:1/1;height:0;overflow:hidden;visibility:hidden;font-weight:700}
 html[lang="fr"] .jm-step span::after,html[lang="fr"] .sk-tab span::after{content:attr(data-fr)}
+html[lang="ru"] .jm-step span::after,html[lang="ru"] .sk-tab span::after{content:attr(data-ru)}
 .jm-txt{margin:0;max-width:38ch;font:400 clamp(18px,1.5vw,20px)/1.55 var(--f-body);color:var(--ink)}
 .js-jm .jm-panel:not([hidden]) .jm-txt{animation:jmIn .5s var(--ease)}
 .jm-txt+.jm-txt{margin-top:var(--s-4)}
@@ -280,6 +281,7 @@ html:has(.dlg[open]){overflow:hidden}
 .sk-res{margin-top:var(--s-2)}
 .sk-res::before{content:"Result  ";font:600 14px/1 var(--f-body);color:var(--w3);white-space:pre}
 html[lang="fr"] .sk-res::before{content:"Résultat  "}
+html[lang="ru"] .sk-res::before{content:"Результат  "}
 .sk-tools{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0}
 .sk-tools span{display:inline-flex;align-items:center;min-height:32px;padding:0 var(--s-3);border-radius:999px;font:400 14px/1 var(--f-body);color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(250,250,249,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(26,21,17,.09)}
 @media (max-width:599px){.sk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1)}.sk-tab{justify-content:center;padding:0 var(--s-2);font-size:14px}}
@@ -544,11 +546,11 @@ html[lang="fr"] .sk-res::before{content:"Résultat  "}
 
 /* ---------- journey tracker: a faint vertical line of dots on the left edge; the logo star marks "you are here" (display only) ---------- */
 /* journey tracker: a quiet horizontal row of dots in the header, the current stop marked by the star and named beside it */
-.jt{display:flex;align-items:center;gap:var(--s-3);margin-left:var(--s-6)}
+.jt{display:flex;align-items:center;gap:var(--s-3);margin-left:var(--s-5)}
 .jt-num{display:none}
 .jt-list{display:flex;align-items:center;margin:0;padding:0;list-style:none}
 .jt-stop{display:flex;align-items:center}
-.jt-stop+.jt-stop::before{content:"";width:12px;margin:0 3px;border-top:1.5px dashed rgba(26,21,17,.16)}
+.jt-stop+.jt-stop::before{content:"";width:8px;margin:0 2px;border-top:1.5px dashed rgba(26,21,17,.16)}
 .jt-stop.past+.jt-stop::before,.jt-stop.on::before{border-top-style:solid;border-color:rgba(26,21,17,.26)}
 .jt-mark{position:relative;display:grid;place-items:center;width:16px;height:16px}
 .jt-dot{width:6px;height:6px;border-radius:50%;background:rgba(26,21,17,.14);transition:background .3s var(--ease),opacity .3s var(--ease)}
@@ -561,7 +563,10 @@ html[lang="fr"] .sk-res::before{content:"Résultat  "}
 .jt-lab{grid-area:1/1;font:500 12px/16px var(--f-body);color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .3s var(--ease)}
 .jt-lab{display:grid}.jt-lab::before,.jt-lab::after{content:attr(data-en);height:0;overflow:hidden;visibility:hidden}.jt-lab::after{content:attr(data-fr)}
 .jt-lab.on{opacity:1}
-@media (max-width:1199px){.jt{display:none}}
+@media (max-width:1239px){.jt{display:none}}
+/* the Russian menu words are longer, so the section trail needs a wider screen to fit beside them */
+@media (max-width:1279px){html[lang="ru"] .jt{display:none}}
+@media (min-width:1240px){html[lang="ru"] .nav{gap:var(--s-4)}}
 @media (prefers-reduced-motion:reduce){.jt-star,.jt-dot,.jt-lab{transition:none}}
 
 /* ---------- CV download form (cv-gate.js, same script and endpoint as the live site), restyled to this site ---------- */
@@ -822,6 +827,8 @@ html:not(.js-cam) .cam-wrap{display:none}
 .ct-stamp{position:absolute;top:50%;left:0;width:min(760px,64vw);aspect-ratio:1;transform:translate(-44%,-50%);pointer-events:none}
 .ct-ring{display:block;width:100%;height:100%;overflow:visible}
 .ct-word{font:800 92px/1 var(--f-display);fill:var(--ink)}
+/* Cyrillic capitals in the fallback font run wider, so the Russian ring text is set smaller to fit its half of the circle */
+html[lang="ru"] .ct-word{font-size:70px}
 .ct-spark{fill:var(--accent-2)}
 .ct-in{position:relative;min-height:min(560px,52vw);display:flex;align-items:center;justify-content:flex-end}
 .ct-body{width:min(100%,640px)}
@@ -834,6 +841,9 @@ html:not(.js-cam) .cam-wrap{display:none}
 .ct-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--ct) 14%,var(--surface));color:var(--ct)}
 .ct-ic svg{width:22px;height:22px}
 .ct-mail{--ct:var(--accent-2)}.ct-cv{--ct:var(--w3)}.ct-li{--ct:#9A6A52}
+/* Telegram is offered on the Russian page only; with four cards the desktop grid becomes two by two */
+.ct-tg{--ct:#3B2318}.ct-tg-li{display:none}html[lang="ru"] .ct-tg-li{display:block}
+@media (min-width:1280px){html[lang="ru"] .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ct-txt{display:grid;gap:var(--s-1)}
 .ct-lab{font:700 18px/1.2 var(--f-display);letter-spacing:-.01em}
 .ct-sub{font-size:14px;line-height:1.35;color:var(--muted)}
