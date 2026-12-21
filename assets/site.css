@@ -843,7 +843,8 @@ html[lang="ru"] .ct-word{font-size:70px}
 .ct-mail{--ct:var(--accent-2)}.ct-cv{--ct:var(--w3)}.ct-li{--ct:#9A6A52}
 /* Telegram is offered on the Russian page only; with four cards the desktop grid becomes two by two */
 .ct-tg{--ct:#3B2318}.ct-tg-li{display:none}html[lang="ru"] .ct-tg-li{display:block}
-@media (min-width:1280px){html[lang="ru"] .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* LinkedIn is blocked in Russia: the RU version shows Telegram instead of LinkedIn, so the grid keeps 3 cards */
+html[lang="ru"] .no-ru{display:none}
 .ct-txt{display:grid;gap:var(--s-1)}
 .ct-lab{font:700 18px/1.2 var(--f-display);letter-spacing:-.01em}
 .ct-sub{font-size:14px;line-height:1.35;color:var(--muted)}
