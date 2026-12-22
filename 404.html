@@ -9,6 +9,7 @@
 // Any capitalisation of /monsejour (e.g. /MonSejour) goes to the MonSéjour page.
 (function () {
   var p = location.pathname.replace(/\/+$/, "").toLowerCase();
+  if (p === "/fr" || p === "/ru") location.replace(p + "/" + location.search + location.hash);   // /RU and /FR too
   if (p === "/monsejour" || p === "/monsejour/index.html") location.replace("/monsejour/" + location.search + location.hash);
 })();
 </script>

@@ -1841,3 +1841,20 @@ button.tp{border:0;cursor:pointer}
 
 /* two links side by side (MonSéjour: app page + case study) */
 .sk-dash{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+
+/* education: always visible, same cards as the skills; one joined card on phones */
+.ed{margin-top:var(--s-7)}
+.ed-h{margin:0;font:800 20px/1.2 var(--f-display);letter-spacing:-.015em}
+.ed-list{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-3)}
+.ed-it{display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-4);border-radius:14px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(26,21,17,.08)}
+.ed-y{font:600 13px/1.4 var(--f-body);color:var(--muted)}
+.ed-n{font:700 17px/1.3 var(--f-display);letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.ed-s{font:400 15px/1.4 var(--f-body);color:var(--muted)}
+@media (min-width:900px){.ed-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+  .ed{margin-top:var(--s-6)}
+  .ed-list{gap:0;padding:var(--s-1) var(--s-4);border-radius:14px;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(26,21,17,.08)}
+  .ed-it{gap:var(--s-1);padding:var(--s-3) 0;border-radius:0;background:none;box-shadow:none}
+  .ed-it+.ed-it{border-top:1px solid var(--line)}
+  .ed-n{font:600 16px/1.4 var(--f-body);letter-spacing:0}
+}
