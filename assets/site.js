@@ -1,7 +1,10 @@
 /* Vera Soldatenko · site script. Language, hero typewriter, lanyard badge. */
 const WORD_COLOURS = ['--w1', '--w2', '--w3', '--w4', '--w5', '--w6'];
+// /fr/ and /ru/ always open in their language, so a link can be sent to a recruiter. On / it is
 // English first; French or Russian only when the visitor picked it or their browser's first language is French or Russian
-let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en' || s === 'ru') return s; } catch (e) {} const b = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^fr\b/i.test(b) ? 'fr' : /^ru\b/i.test(b) ? 'ru' : 'en'; })();
+const LANG_PATH = { en: '/', fr: '/fr/', ru: '/ru/' };
+const urlLang = (location.pathname.match(/^\/(fr|ru)(?:\/|$)/) || [])[1];
+let lang = (() => { if (urlLang) { try { localStorage.setItem('site-lang', urlLang); } catch (e) {} return urlLang; } try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en' || s === 'ru') return s; } catch (e) {} const b = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^fr\b/i.test(b) ? 'fr' : /^ru\b/i.test(b) ? 'ru' : 'en'; })();
 const LK = { en: 'En', fr: 'Fr', ru: 'Ru' };   // dataset suffixes: data-alt-ru -> dataset.altRu
 const LOCALE = { en: 'en-GB', fr: 'fr-FR', ru: 'ru-RU' };
 const pick = (en, fr, ru) => lang === 'fr' ? fr : lang === 'ru' ? ru : en;
@@ -42,7 +45,7 @@ function relabel() {
   if (m) m.textContent = new Intl.DateTimeFormat(LOCALE[lang], { month: 'long', year: 'numeric' }).format(new Date()).replace(/\s?г\.$/, '');
 }
 
-// ---------- "See my journey": a plain link that glides down to the next section ----------
+// ---------- "See my work": a plain link that glides down to the projects ----------
 // same gentle scroll for the hero button and the "next section" button at the end of the story
 document.querySelectorAll('#journeyBtn, .jm-next').forEach(btn => btn.addEventListener('click', ev => {
   const target = document.querySelector(btn.getAttribute('href'));
@@ -61,6 +64,7 @@ document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('cl
   if (b.dataset.langBtn === lang) return;
   lang = b.dataset.langBtn;
   try { localStorage.setItem('site-lang', lang); } catch (e) {}
+  if (/^\/(?:(?:fr|ru)\/?)?(?:index\.html)?$/.test(location.pathname)) history.replaceState(history.state, '', LANG_PATH[lang] + location.hash);   // the address follows the language, so copying it shares the right one
   relabel();
 }));
 
@@ -218,7 +222,7 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
   }));
   show(0);
   if (!window.d3 || !window.topojson || !d3.geoMercator) return;   // map libraries unavailable: tabs and text still work
-  fetch('assets/vendor/countries-110m.json').then(r => r.json()).then(world => {
+  fetch('/assets/vendor/countries-110m.json').then(r => r.json()).then(world => {
     const NS = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
     const proj = d3.geoMercator().fitExtent([[24, 24], [776, 496]], { type: 'MultiPoint', coordinates: [[-98, 36], [40, 59]] });
     const path = d3.geoPath(proj);
