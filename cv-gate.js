@@ -24,20 +24,6 @@
     ru: { title: 'Скачать моё резюме', intro: 'Выберите язык, и загрузка начнётся.', cvLang: 'Язык резюме', langFr: 'Французский', langEn: 'Английский', langRu: 'Русский', submit: 'Скачать резюме', cancel: 'Отмена' }
   };
 
-  var CSS =
-    '.cv-form-overlay{position:fixed;inset:0;background:rgba(20,24,28,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:70}' +
-    '.cv-form-overlay[hidden]{display:none}' +
-    '.cv-form{width:min(400px,100%);background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-border);border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.2);padding:24px;font-family:var(--font-body)}' +
-    '.cv-form h3{margin:0 0 6px;font-size:18px;color:var(--color-accent)}' +
-    '.cv-form-intro{margin:0 0 18px;font-size:14px;color:var(--color-text-muted)}' +
-    '.cv-form-lang{margin:0 0 18px;padding:0;border:0}' +
-    '.cv-form-lang legend{padding:0;margin:0 0 8px;font-size:13px;font-weight:600}' +
-    '.cv-form-lang label[hidden]{display:none}' +
-    '.cv-form-lang label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 18px 0 0;font-weight:400;font-size:15px;cursor:pointer}' +
-    '.cv-form-lang input{display:inline-block;width:auto;margin:0;accent-color:var(--color-accent)}' +
-    '.cv-form-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}' +
-    '.cv-form-actions .btn{cursor:pointer;font-family:inherit}';
-
   function currentLang() {
     var lang = document.documentElement.getAttribute('lang');
     return TEXT[lang] ? lang : 'en';
@@ -64,20 +50,16 @@
     a.remove();
   }
 
-  var overlay, form, title, intro, langLegend, langFrLabel, langEnLabel, langRuLabel, ruOpt, submitBtn, cancelBtn;
+  var dlg, form, title, intro, langLegend, langFrLabel, langEnLabel, langRuLabel, ruOpt, submitBtn, cancelBtn;
   var pendingLink = null;
   var lastFocus = null;
 
   function build() {
-    var style = document.createElement('style');
-    style.textContent = CSS;
-    document.head.appendChild(style);
-
-    overlay = document.createElement('div');
-    overlay.className = 'cv-form-overlay';
-    overlay.hidden = true;
-    overlay.innerHTML =
-      '<form class="cv-form" role="dialog" aria-modal="true" aria-labelledby="cv-form-title">' +
+    dlg = document.createElement('dialog');
+    dlg.className = 'cv-form-dlg';
+    dlg.setAttribute('aria-labelledby', 'cv-form-title');
+    dlg.innerHTML =
+      '<form class="cv-form">' +
         '<h3 id="cv-form-title"></h3>' +
         '<p class="cv-form-intro"></p>' +
         '<fieldset class="cv-form-lang"><legend></legend>' +
@@ -90,9 +72,9 @@
           '<button type="submit" class="btn btn-primary" data-cv-submit></button>' +
         '</div>' +
       '</form>';
-    document.body.appendChild(overlay);
+    document.body.appendChild(dlg);
 
-    form = overlay.querySelector('form');
+    form = dlg.querySelector('form');
     title = form.querySelector('h3');
     intro = form.querySelector('.cv-form-intro');
     langLegend = form.querySelector('legend');
@@ -104,10 +86,9 @@
     cancelBtn = form.querySelector('[data-cv-cancel]');
 
     cancelBtn.addEventListener('click', close);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !overlay.hidden) close();
-    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });   // a click outside the window
+    // runs for Cancel, Escape and a click outside alike; the browser gives focus back to the link
+    dlg.addEventListener('close', function () { pendingLink = null; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); });
     form.addEventListener('submit', submit);
   }
 
@@ -116,7 +97,7 @@
   }
 
   function open(link) {
-    if (!overlay) build();
+    if (!dlg) build();
     var t = TEXT[currentLang()];
     title.textContent = t.title;
     intro.textContent = t.intro;
@@ -131,15 +112,11 @@
     checked.checked = true;
     pendingLink = link;
     lastFocus = document.activeElement;
-    overlay.hidden = false;
+    dlg.showModal();
     checked.focus();
   }
 
-  function close() {
-    overlay.hidden = true;
-    pendingLink = null;
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
+  function close() { dlg.close(); }
 
   function submit(e) {
     e.preventDefault();

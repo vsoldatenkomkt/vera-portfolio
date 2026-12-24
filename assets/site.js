@@ -31,7 +31,7 @@ const ruPlural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; retur
 })();
 
 // ---------- language ----------
-const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et analyse consommateur', ru: 'Вера Солдатенко · Омниканальный маркетинг и аналитика потребителей' };
+const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et connaissance client', ru: 'Вера Солдатенко · Омниканальный маркетинг и потребительская аналитика' };
 function relabel() {
   document.documentElement.lang = lang;
   document.title = TITLES[lang];
@@ -72,17 +72,17 @@ document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('cl
 const words = { en: ['experience', 'brand', 'story', 'voice', 'promise'], fr: ['expérience', 'marque', 'histoire', 'voix', 'promesse'], ru: ['опыт', 'бренд', 'сюжет', 'голос', 'посыл'] };
 const tw = document.getElementById('tw');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let wi = 0, ci = 0, del = false, tmr = 0;
+let wi = 0, ci = 0, del = false, tmr = 0, round = false;   // types every word once, then rests on the first
 function paintWord() { document.documentElement.style.setProperty('--word', `var(${WORD_COLOURS[wi % WORD_COLOURS.length]})`); tw.parentElement.style.color = 'var(--word)'; }
 function tick() {
   const w = words[lang][wi];
-  if (reduceMotion) { tw.textContent = w; paintWord(); wi = (wi + 1) % words[lang].length; tmr = setTimeout(tick, 2600); return; }
-  if (!del) { ci++; if (ci >= w.length) { del = true; tw.textContent = w; tmr = setTimeout(tick, 1600); return; } }
-  else { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words[lang].length; paintWord(); } }
+  if (reduceMotion) { tw.textContent = w; return; }   // no motion wanted: the first word stays
+  if (!del) { ci++; if (ci >= w.length) { tw.textContent = w; if (round && !wi) { tw.parentElement.classList.add('tw-done'); return; } del = true; tmr = setTimeout(tick, 1600); return; } }
+  else { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words[lang].length; if (!wi) round = true; paintWord(); } }
   tw.textContent = w.slice(0, ci);
   tmr = setTimeout(tick, del ? 45 : 85);
 }
-function resetTyping() { clearTimeout(tmr); wi = 0; ci = 0; del = false; paintWord(); tick(); }
+function resetTyping() { clearTimeout(tmr); wi = 0; ci = 0; del = false; round = false; tw.parentElement.classList.remove('tw-done'); paintWord(); tick(); }
 
 // ---------- page visits and Follow clicks, counted by Vera's own Google Apps Script ----------
 // Kept for later: the totals and the Follow button will live elsewhere on the site. Each part only runs when its elements exist.
@@ -117,7 +117,7 @@ function paintFollow() {
   pcFollow.classList.toggle('on', on);
   document.getElementById('pcFollowIco').textContent = on ? '✓' : '+';
   const t = document.getElementById('pcFollowTxt');
-  setL(t, on ? 'Subscribed' : 'Subscribe', on ? 'Abonné·e' : "S'abonner", on ? 'Вы подписаны' : 'Подписаться');
+  setL(t, on ? 'Subscribed' : 'Subscribe', on ? 'Abonné·e' : "S’abonner", on ? 'Вы подписаны' : 'Подписаться');
 }
 if (pcFollow) pcFollow.addEventListener('click', () => {
   if (store.get('followed') === '1') return;   // one follow per browser
@@ -259,7 +259,7 @@ if (marks.length && 'IntersectionObserver' in window && !matchMedia('(prefers-re
       g.append(el('circle', { class: 'halo', r: 7 }), el('circle', { class: 'dot', r: 7 }));
       const r = p.side === 'r', t = el('text', { x: r ? 14 : -14, y: p.en === 'Milan' ? 20 : -10, 'text-anchor': r ? 'start' : 'end' });
       setL(t, p.en, p.fr, p.ru);
-      g.append(t); g.addEventListener('click', () => pick(Math.max(0, p.stop - 1)));
+      g.append(t); g.addEventListener('click', () => show(Math.max(0, p.stop - 1), true));
       svg.append(g); pins.push(g);
     });
     show(step);
@@ -479,7 +479,7 @@ document.querySelectorAll('.sk-rail').forEach(rail => {
   function mark(n) {
     cur = n;
     stars.forEach((s, i) => { s.classList.toggle('on', i === n); s.setAttribute('aria-current', i === n ? 'true' : 'false'); });
-    slides.forEach((s, i) => s.setAttribute('aria-hidden', i === n ? 'false' : 'true'));
+    slides.forEach((s, i) => { s.inert = i !== n; });   // off-screen slides can't be tabbed to or read out
     track.style.height = slides[n].offsetHeight + 'px';
   }
   function go(n, user) {
@@ -666,7 +666,7 @@ document.querySelectorAll('.see-link[data-tab],.sx-link[data-tab]').forEach(a =>
   next.addEventListener('click', () => { const order = walk(), k = order.indexOf(cur); open(order[cur < 0 ? 0 : k < 0 ? after(cur) : k === order.length - 1 ? 0 : k + 1]); });
   label();
 })();
-// ---------- references: kept in English; the link swaps in the French translation and back ----------
+// ---------- references: written in English; the link swaps between the original and the translation ----------
 // the Russian page shows the Russian translation instead of the French one
 const rfShow = b => {
   const on = b.getAttribute('aria-pressed') === 'true', f = b.closest('.rf');
@@ -677,7 +677,9 @@ const rfShow = b => {
 document.querySelectorAll('.rf-tr').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); rfShow(b);
 }));
-document.querySelectorAll('[data-lang-btn]').forEach(l => l.addEventListener('click', () => setTimeout(() => document.querySelectorAll('.rf-tr').forEach(rfShow))));
+// French and Russian visitors start with the translation, English ones with the original
+const rfLang = () => document.querySelectorAll('.rf-tr').forEach(b => { b.setAttribute('aria-pressed', lang !== 'en'); rfShow(b); });
+rfLang(); document.querySelectorAll('[data-lang-btn]').forEach(l => l.addEventListener('click', () => setTimeout(rfLang)));
 // references: the full letter excerpt opens under the highlights
 document.querySelectorAll('.rf-more').forEach(b => b.addEventListener('click', () => {
   const on = b.getAttribute('aria-expanded') !== 'true';
