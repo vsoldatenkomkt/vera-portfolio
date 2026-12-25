@@ -178,7 +178,7 @@ html[lang="ru"] .jm-step span::after,html[lang="ru"] .sk-tab span::after{content
 .js-sk .sk-rail .sk-item:hover{opacity:.85}
 .js-sk .sk-rail .sk-item.on{opacity:1;cursor:default}
 .sk-rail-line,.sk-star,.sk-hint{display:none}
-.js-sk .sk-hint{display:block;margin:0;font:600 13px/1.4 var(--f-body);color:rgba(26,21,17,.38)}
+.js-sk .sk-hint{display:block;margin:0;font:600 13px/1.4 var(--f-body);color:var(--muted)}
 .js-sk .sk-rail-line{display:block;position:absolute;left:11px;top:var(--y0,0);height:calc(var(--y1,0px) - var(--y0,0px));border-left:2px dashed var(--ink);opacity:.3}
 .js-sk .sk-star{display:grid;place-items:center;position:absolute;left:-10px;top:0;width:44px;height:44px;transform:translateY(calc(var(--y,0px) - 22px));cursor:grab;touch-action:none;transition:transform .45s var(--ease)}
 .sk-star svg{width:24px;height:24px;fill:var(--word,var(--w1));filter:drop-shadow(0 2px 3px rgba(26,21,17,.22));transition:fill .3s var(--ease),transform .2s var(--ease)}
@@ -238,7 +238,7 @@ html[lang="ru"] .jm-step span::after,html[lang="ru"] .sk-tab span::after{content
 .phone-scroll::-webkit-scrollbar{display:none}
 .phone-scroll:focus-visible{outline:3px solid var(--accent-2);outline-offset:-3px}
 .phone-scroll img{display:block;width:100%;height:auto}
-.dlg-note{margin:0;padding:0 var(--s-6) var(--s-5);text-align:center;font:400 12px/1.5 var(--f-body);color:rgba(26,21,17,.45)}
+.dlg-note{margin:0;padding:0 var(--s-6) var(--s-5);text-align:center;font:400 13px/1.5 var(--f-body);color:var(--muted)}
 @media (min-width:760px){.dlg-note{padding:0 var(--s-7) var(--s-5)}}
 .phone-hint{margin-top:var(--s-3);text-align:center;font:600 14px/1 var(--f-body);color:var(--muted)}
 /* the certificate, framed like a print on the wall: thin dark frame, wide ivory mat, centred under the facts */
@@ -500,7 +500,7 @@ html[lang="ru"] .sk-res::before{content:"Результат  "}
 .lo-panel{display:grid;gap:var(--s-5);margin-top:var(--s-4);border-top:1px solid var(--line)}
 @media (min-width:900px){.lo-panel{grid-template-columns:minmax(0,760px) auto;justify-content:space-between;align-items:end;gap:var(--s-8)}}
 .lo-cards{min-height:0}
-.lo-hint{margin:0;padding-top:var(--s-5);font:600 13px/1.4 var(--f-body);color:rgba(26,21,17,.38)}
+.lo-hint{margin:0;padding-top:var(--s-5);font:600 13px/1.4 var(--f-body);color:var(--muted)}
 .lo-hint[hidden]{display:none}
 .lo-card{margin-top:var(--s-5);padding:var(--s-1) 0 var(--s-1) var(--s-5);position:relative;border-left:3px solid var(--c)}
 .lo-card::before{content:none}
@@ -569,19 +569,23 @@ html[lang="ru"] .sk-res::before{content:"Результат  "}
 @media (min-width:1240px){html[lang="ru"] .nav{gap:var(--s-4)}}
 @media (prefers-reduced-motion:reduce){.jt-star,.jt-dot,.jt-lab{transition:none}}
 
-/* ---------- CV download form (cv-gate.js, same script and endpoint as the live site), restyled to this site ---------- */
-.cv-form-overlay{--color-bg:var(--surface);--color-surface:#fff;--color-text:var(--ink);--color-text-muted:var(--muted);--color-border:var(--line);--color-accent:var(--ink);--font-body:var(--f-body);background:rgba(26,21,17,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.cv-form{border:0;border-radius:20px;padding:var(--s-6);box-shadow:0 0 0 1px rgba(26,21,17,.08),0 40px 80px -30px rgba(26,21,17,.45)}
-.cv-form h3{margin:0 0 var(--s-2);font:800 24px/1.15 var(--f-display);letter-spacing:-.025em;color:var(--ink)}
-.cv-form-intro{font-size:15px}
-.cv-form input[type="text"],.cv-form input[type="email"]{min-height:44px;border-radius:12px}
-.cv-form input:focus{outline:3px solid var(--accent-2)}
-.cv-form-lang label{min-height:44px}
-.cv-form-actions{gap:var(--s-2)}
-.cv-form-actions .btn{min-height:44px;padding:0 var(--s-5);border:0;font:500 15px/1 var(--f-body)}
+/* ---------- CV download window (cv-gate.js): a native dialog, so focus stays inside and Escape closes it ---------- */
+.cv-form-dlg{width:min(400px,calc(100% - 32px));max-width:none;margin:auto;padding:0;border:0;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px rgba(26,21,17,.08),0 40px 80px -30px rgba(26,21,17,.45)}
+.cv-form-dlg::backdrop{background:rgba(26,21,17,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cv-form{padding:var(--s-6);font-family:var(--f-body)}
+.cv-form h3{margin:0 0 var(--s-2);font:800 24px/1.15 var(--f-display);letter-spacing:-.025em}
+.cv-form-intro{margin:0 0 var(--s-4);font-size:15px;color:var(--muted)}
+.cv-form-lang{margin:0 0 var(--s-4);padding:0;border:0}
+.cv-form-lang legend{padding:0;margin:0 0 var(--s-2);font-size:13px;font-weight:600}
+.cv-form-lang label{display:inline-flex;align-items:center;gap:var(--s-2);min-height:44px;margin:0 var(--s-4) 0 0;font-size:15px;cursor:pointer}
+.cv-form-lang label[hidden]{display:none}
+.cv-form-lang input{width:20px;height:20px;margin:0;accent-color:var(--cta)}
+.cv-form-lang input:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.cv-form-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s-2)}
+.cv-form-actions .btn{min-height:44px;padding:0 var(--s-5);border:0;font:500 15px/1 var(--f-body);cursor:pointer}
 .cv-form-actions .btn-secondary{color:var(--muted);background:none}
 .cv-form-actions .btn-secondary:hover{color:var(--ink);transform:none}
-.cv-form-actions .btn-primary{font-weight:700;color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(250,250,249,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(26,21,17,.12),0 1px 2px rgba(26,21,17,.05),0 4px 12px -6px rgba(26,21,17,.14)}
+.cv-form-actions .btn-primary{font-weight:700;color:#FBF9F6;background:var(--cta)}
 .cv-form-actions .btn:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 
 /* "Today": an open, dashed dot, the chapter still to be written */
@@ -1548,7 +1552,7 @@ a.cert-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
   .skm-st-l{max-width:12ch;margin-top:-4px;text-align:center;font:500 12px/1.3 var(--f-body);color:var(--muted);transition:color .2s var(--ease)}
   .skm-st.on .skm-st-l{color:var(--ink);font-weight:700}
   .skm-st:focus-visible .skm-st-l{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:4px}
-  .skm-hint{margin:0 0 var(--s-4);text-align:center;font:600 13px/1.4 var(--f-body);color:rgba(26,21,17,.45)}
+  .skm-hint{margin:0 0 var(--s-4);text-align:center;font:600 13px/1.4 var(--f-body);color:var(--muted)}
   .skm-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;margin:0 calc(var(--gutter) * -1);scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;transition:height .3s var(--ease)}
   .skm-track::-webkit-scrollbar{display:none}
   .skm-slide{flex:0 0 100%;box-sizing:border-box;display:grid;gap:var(--s-3);padding:0 var(--gutter) var(--s-2);scroll-snap-align:center;scroll-snap-stop:always}
@@ -1858,3 +1862,19 @@ button.tp{border:0;cursor:pointer}
   .ed-it+.ed-it{border-top:1px solid var(--line)}
   .ed-n{font:600 16px/1.4 var(--f-body);letter-spacing:0}
 }
+
+/* ---------- first screen: one filled cherry button, then where, what and when in one quiet line ---------- */
+:root{--cta:#A3122A}
+.tp.tp-go{background:var(--cta);color:#FBF9F6;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 12px -6px rgba(163,18,42,.6)}
+.tp.tp-go:hover{background:#8C0F24}
+.hero-facts{overflow:hidden;display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-5);margin:var(--s-5) 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.hero-facts span+span{position:relative}
+.hero-facts span+span::before{content:"";position:absolute;left:calc(var(--s-5) / -2 - 2px);top:.65em;width:4px;height:4px;border-radius:50%;background:var(--cta)}
+@media (max-width:767px){.hero-facts{flex-direction:column;gap:var(--s-1)}.hero-facts span+span::before{display:none}}
+.th-emo{margin-bottom:var(--s-4)}
+.ct-legal{margin:var(--s-3) 0 0;font-size:14px}
+.ct-legal a{display:inline-flex;align-items:center;min-height:44px;color:inherit;opacity:.85;text-underline-offset:4px}
+.ct-legal a:hover{opacity:1}
+.ct-legal a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:4px}
+@media (min-width:1000px){.tl>.tl-left[data-i="13"]{z-index:2}}   /* MonSéjour sits inside the Today box, so it stays on top and clickable */
+.tw-done .caret{animation:none;opacity:0}   /* the typing has finished */

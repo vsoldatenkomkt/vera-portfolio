@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://vsoldatenko.fr/alpha-fashion-dashboard.html">
-<title>Alpha Fashion · Tableau de bord clients · Vera Soldatenko</title>
-<meta name="description" content="Tableau de bord de la base clients d'Alpha Fashion : 48 526 clients dans 8 pays, ventes, fidélité, achats à l'étranger et retour en 2024.">
+<title>Alpha Fashion · Client dashboard · Vera Soldatenko</title>
+<meta name="description" content="Client dashboard for Alpha Fashion: 48,526 clients in 8 countries, sales, loyalty, purchases abroad and returns in 2024.">
 <link rel="icon" href="img/favicon-vera.ico?v=2" sizes="any">
 <link rel="icon" href="img/favicon-vera-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-vera.png?v=2">
 <link rel="preload" href="fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/fonts.css?v=3">
 <style>
 :root{
   --bg:#F3EFEA;--surface:#FBF9F6;--ink:#1A1511;--muted:#54555A;--line:#E2DCD5;
@@ -177,7 +177,7 @@ tfoot td{font-weight:600}
 <main class="wrap" id="main">
   <section class="intro">
     <p class="kick" data-en="Case study · CRM Lab · POLIMI 2024" data-fr="Étude de cas · CRM Lab · POLIMI 2024">Étude de cas · CRM Lab · POLIMI 2024</p>
-    <h1 data-en="Alpha Fashion · Client dashboard" data-fr="Alpha Fashion · Tableau de bord clients">Alpha Fashion · Tableau de bord clients</h1>
+    <h1 data-en="Alpha Fashion · Client dashboard" data-fr="Alpha Fashion · Tableau de bord clients">Alpha Fashion · Client dashboard</h1>
     <p class="lede" data-en="A women's fashion brand with stores in 8 countries: who buys, where, and who comes back." data-fr="Une marque de mode femme présente dans 8 pays&#160;: qui achète, où, et qui revient.">Une marque de mode femme présente dans 8 pays&#160;: qui achète, où, et qui revient.</p>
     <ul class="stamp">
       <li data-en="Data: January 2023 to April 2024" data-fr="Données&#160;: janvier 2023 à avril 2024">Données&#160;: janvier 2023 à avril 2024</li>
@@ -300,7 +300,7 @@ const DEFS = {
        ['Average spend','2023 sales ÷ number of 2023 clients.'],
        ['Spending ranges','Yearly 2023 spend per client. Super-low: under €500. Low: €500 to €1,200. Medium: €1,200 to €2,500. High: €2,500 to €5,000. Super-high: over €5,000.']]
 };
-let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {} return 'fr'; })();
+let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s) return s === 'fr' ? 'fr' : 'en'; } catch (e) {} return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; })();
 const F = { c: -1, s: -1, r: -1 };
 const [iC, iS, iR, iA, iM, iN, iS23, iB, iS23b, iS24b] = [0,1,2,3,4,5,6,7,8,9];
 const NB = ' ';

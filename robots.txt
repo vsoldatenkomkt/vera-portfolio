@@ -1,13 +1,7 @@
 # Search engines: index the site, but keep the CVs (they contain
-# phone and email) and the assessment out of search results.
+# phone and email) out of search results.
 User-agent: *
-Disallow: /CV_Soldatenko_EN.pdf
-Disallow: /Vera_Soldatenko_CV_Marketing_Ops_FR.pdf
-Disallow: /CV_Soldatenko_Luxe_FR.pdf
-Disallow: /CV_Soldatenko_Luxury_EN.pdf
-Disallow: /DRIVE.pdf
-# Archived B2B version of the site
-Disallow: /archive/
+Disallow: /Vera_Soldatenko_CV_
 
 # Crawlers that collect pages to train AI models: blocked entirely.
 # AI search assistants (ChatGPT search, Perplexity, Claude search)
