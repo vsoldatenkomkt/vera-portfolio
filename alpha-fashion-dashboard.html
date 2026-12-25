@@ -162,6 +162,20 @@ tfoot td{font-weight:600}
   .sp-row.n3 .sp-l{font-size:10px}
   .imp li{grid-template-columns:32px 1fr;padding:var(--s-4)}
 }
+/* Russian: longer words and units, and the mono font has no Cyrillic, so small labels use the body font */
+:lang(ru) :is(.kick,.stamp,.f label,.kpi-d,.sp-l,th){font-family:var(--f-body)}
+:lang(ru) :is(.f label,.sp-l,th){letter-spacing:.04em}
+:lang(ru) .hb:not(.wl) .hb-row{grid-template-columns:120px 1fr 76px}
+:lang(ru) .hb.wl .hb-row{grid-template-columns:minmax(0,170px) 1fr 88px}
+:lang(ru) .sp-row{grid-template-columns:120px 1fr}
+:lang(ru) .sp-row.n3{grid-template-columns:120px 1fr 64px}
+@media (min-width:1080px){:lang(ru) .kpi-v{font-size:clamp(20px,1.7vw,24px)}}
+@media (max-width:767px){
+  :lang(ru) .hb:not(.wl) .hb-row{grid-template-columns:118px 1fr 74px}
+  :lang(ru) .hb.wl .hb-row{grid-template-columns:minmax(0,108px) 1fr 84px}
+  :lang(ru) .sp-row{grid-template-columns:1fr}
+  :lang(ru) .sp-row.n3{grid-template-columns:104px 1fr 52px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -169,97 +183,97 @@ tfoot td{font-weight:600}
 <header class="top"><div class="wrap">
   <a class="logo" href="./" aria-label="Vera Soldatenko">vera<i></i></a>
   <div class="top-r">
-    <a class="back" href="./#work" data-en="← Back to the site" data-fr="← Retour au site">← Retour au site</a>
-    <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><span aria-hidden="true">|</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="back" href="./#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="fr" aria-pressed="false">FR</button><span aria-hidden="true">|</span><button type="button" data-l="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
   </div>
 </div></header>
 
 <main class="wrap" id="main">
   <section class="intro">
-    <p class="kick" data-en="Case study · CRM Lab · POLIMI 2024" data-fr="Étude de cas · CRM Lab · POLIMI 2024">Étude de cas · CRM Lab · POLIMI 2024</p>
-    <h1 data-en="Alpha Fashion · Client dashboard" data-fr="Alpha Fashion · Tableau de bord clients">Alpha Fashion · Client dashboard</h1>
-    <p class="lede" data-en="A women's fashion brand with stores in 8 countries: who buys, where, and who comes back." data-fr="Une marque de mode femme présente dans 8 pays&#160;: qui achète, où, et qui revient.">Une marque de mode femme présente dans 8 pays&#160;: qui achète, où, et qui revient.</p>
+    <p class="kick" data-en="Case study · CRM Lab · POLIMI 2024" data-fr="Étude de cas · CRM Lab · POLIMI 2024" data-ru="Кейс · CRM Lab · POLIMI 2024">Case study · CRM Lab · POLIMI 2024</p>
+    <h1 data-en="Alpha Fashion · Client dashboard" data-fr="Alpha Fashion · Tableau de bord clients" data-ru="Alpha Fashion · Дашборд клиентов">Alpha Fashion · Client dashboard</h1>
+    <p class="lede" data-en="A women's fashion brand with stores in 8 countries: who buys, where, and who comes back." data-fr="Une marque de mode femme présente dans 8 pays&#160;: qui achète, où, et qui revient." data-ru="Бренд женской моды с магазинами в 8 странах. Кто покупает, где и кто возвращается.">A women's fashion brand with stores in 8 countries: who buys, where, and who comes back.</p>
     <ul class="stamp">
-      <li data-en="Data: January 2023 to April 2024" data-fr="Données&#160;: janvier 2023 à avril 2024">Données&#160;: janvier 2023 à avril 2024</li>
-      <li data-en="48,526 clients · 8 countries" data-fr="48&#160;526 clients · 8 pays">48&#160;526 clients · 8 pays</li>
-      <li data-en="Source: the brand's client database, CRM Lab" data-fr="Source&#160;: base clients de la marque, CRM Lab">Source&#160;: base clients de la marque, CRM Lab</li>
+      <li data-en="Data: January 2023 to April 2024" data-fr="Données&#160;: janvier 2023 à avril 2024" data-ru="Данные с января 2023 по апрель 2024 года">Data: January 2023 to April 2024</li>
+      <li data-en="48,526 clients · 8 countries" data-fr="48&#160;526 clients · 8 pays" data-ru="48 526 клиентов · 8 стран">48,526 clients · 8 countries</li>
+      <li data-en="Source: the brand's client database, CRM Lab" data-fr="Source&#160;: base clients de la marque, CRM Lab" data-ru="Источник: клиентская база бренда, CRM Lab">Source: the brand's client database, CRM Lab</li>
     </ul>
   </section>
 
   <form class="filters" id="filters" onsubmit="return false">
-    <div class="f"><label for="fC" data-en="Country" data-fr="Pays">Pays</label><select id="fC"></select></div>
-    <div class="f"><label for="fS" data-en="2023 status" data-fr="Statut 2023">Statut 2023</label><select id="fS"></select></div>
-    <div class="f"><label for="fR" data-en="2023 spending range" data-fr="Tranche de dépenses 2023">Tranche de dépenses 2023</label><select id="fR"></select></div>
-    <button type="button" class="reset" id="reset" hidden data-en="Reset filters" data-fr="Réinitialiser les filtres">Réinitialiser les filtres</button>
+    <div class="f"><label for="fC" data-en="Country" data-fr="Pays" data-ru="Страна">Country</label><select id="fC"></select></div>
+    <div class="f"><label for="fS" data-en="2023 status" data-fr="Statut 2023" data-ru="Статус в 2023 году">2023 status</label><select id="fS"></select></div>
+    <div class="f"><label for="fR" data-en="2023 spending range" data-fr="Tranche de dépenses 2023" data-ru="Траты за 2023 год">2023 spending range</label><select id="fR"></select></div>
+    <button type="button" class="reset" id="reset" hidden data-en="Reset filters" data-fr="Réinitialiser les filtres" data-ru="Сбросить фильтры">Reset filters</button>
     <p class="scope" id="scope" aria-live="polite"></p>
   </form>
 
-  <section class="kpis" id="kpis" aria-label="Indicateurs clés"></section>
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
 
   <div class="grid">
     <article class="card">
       <h2 id="tSales"></h2>
-      <p class="note" data-en="Share of 2023 sales by country of residence. Choose a country to filter the whole page." data-fr="Part des ventes 2023 par pays de résidence. Choisissez un pays pour filtrer toute la page.">Part des ventes 2023 par pays de résidence. Choisissez un pays pour filtrer toute la page.</p>
+      <p class="note" data-en="Share of 2023 sales by country of residence. Choose a country to filter the whole page." data-fr="Part des ventes 2023 par pays de résidence. Choisissez un pays pour filtrer toute la page." data-ru="Доля продаж 2023 года по стране проживания. Выберите страну, чтобы отфильтровать всю страницу.">Share of 2023 sales by country of residence. Choose a country to filter the whole page.</p>
       <div class="hb" id="cSales"></div>
     </article>
     <article class="card">
       <h2 id="tClients"></h2>
-      <p class="note" data-en="Number of 2023 clients by country of residence." data-fr="Nombre de clients 2023 par pays de résidence.">Nombre de clients 2023 par pays de résidence.</p>
+      <p class="note" data-en="Number of 2023 clients by country of residence." data-fr="Nombre de clients 2023 par pays de résidence." data-ru="Число клиентов 2023 года по стране проживания.">Number of 2023 clients by country of residence.</p>
       <div class="hb" id="cClients"></div>
     </article>
     <article class="card">
       <h2 id="tSpend"></h2>
-      <p class="note" data-en="Average yearly spend per client: 2023 sales ÷ 2023 clients." data-fr="Dépense annuelle moyenne par client&#160;: ventes 2023 ÷ clients 2023.">Dépense annuelle moyenne par client&#160;: ventes 2023 ÷ clients 2023.</p>
+      <p class="note" data-en="Average yearly spend per client: 2023 sales ÷ 2023 clients." data-fr="Dépense annuelle moyenne par client&#160;: ventes 2023 ÷ clients 2023." data-ru="Средние траты на клиента за год: продажи 2023 года ÷ число клиентов 2023 года.">Average yearly spend per client: 2023 sales ÷ 2023 clients.</p>
       <div class="hb" id="cSpend"></div>
     </article>
     <article class="card">
       <h2 id="tLoyal"></h2>
-      <p class="note" data-en="Share of clients and share of sales, by 2023 status." data-fr="Part des clients et part des ventes, selon le statut 2023.">Part des clients et part des ventes, selon le statut 2023.</p>
+      <p class="note" data-en="Share of clients and share of sales, by 2023 status." data-fr="Part des clients et part des ventes, selon le statut 2023." data-ru="Доля клиентов и доля продаж по статусу в 2023 году.">Share of clients and share of sales, by 2023 status.</p>
       <div class="sp" id="cLoyal"></div>
-      <ul class="leg"><li><span class="key pk"></span><span data-en="Loyal" data-fr="Fidèles">Fidèles</span></li><li><span class="key"></span><span data-en="New" data-fr="Nouveaux">Nouveaux</span></li></ul>
+      <ul class="leg"><li><span class="key pk"></span><span data-en="Loyal" data-fr="Fidèles" data-ru="Лояльные">Loyal</span></li><li><span class="key"></span><span data-en="New" data-fr="Nouveaux" data-ru="Новые">New</span></li></ul>
     </article>
     <article class="card">
       <h2 id="tRange"></h2>
-      <p class="note" data-en="Share of clients and share of sales, by 2023 spending range." data-fr="Part des clients et part des ventes, selon la tranche de dépenses 2023.">Part des clients et part des ventes, selon la tranche de dépenses 2023.</p>
+      <p class="note" data-en="Share of clients and share of sales, by 2023 spending range." data-fr="Part des clients et part des ventes, selon la tranche de dépenses 2023." data-ru="Доля клиентов и доля продаж по уровню трат за 2023 год.">Share of clients and share of sales, by 2023 spending range.</p>
       <div class="sp" id="cRange"></div>
       <ul class="leg" id="lRange"></ul>
     </article>
     <article class="card">
       <h2 id="tBack"></h2>
-      <p class="note" data-en="Share of 2023 clients who bought again between January and April 2024." data-fr="Part des clients 2023 qui ont racheté entre janvier et avril 2024.">Part des clients 2023 qui ont racheté entre janvier et avril 2024.</p>
+      <p class="note" data-en="Share of 2023 clients who bought again between January and April 2024." data-fr="Part des clients 2023 qui ont racheté entre janvier et avril 2024." data-ru="Доля клиентов 2023 года, которые снова купили с января по апрель 2024 года.">Share of 2023 clients who bought again between January and April 2024.</p>
       <div class="hb" id="cBack"></div>
     </article>
     <article class="card wide">
       <h2 id="tIdle"></h2>
-      <p class="note" data-en="2023 clients with no purchase between January and April 2024, by country and 2023 status." data-fr="Clients 2023 sans achat entre janvier et avril 2024, par pays et statut 2023.">Clients 2023 sans achat entre janvier et avril 2024, par pays et statut 2023.</p>
+      <p class="note" data-en="2023 clients with no purchase between January and April 2024, by country and 2023 status." data-fr="Clients 2023 sans achat entre janvier et avril 2024, par pays et statut 2023." data-ru="Клиенты 2023 года без покупок с января по апрель 2024 года, по стране и статусу в 2023 году.">2023 clients with no purchase between January and April 2024, by country and 2023 status.</p>
       <div class="sp" id="cIdle"></div>
-      <ul class="leg"><li><span class="key pk"></span><span data-en="Loyal in 2023" data-fr="Fidèles en 2023">Fidèles en 2023</span></li><li><span class="key"></span><span data-en="New in 2023" data-fr="Nouveaux en 2023">Nouveaux en 2023</span></li></ul>
+      <ul class="leg"><li><span class="key pk"></span><span data-en="Loyal in 2023" data-fr="Fidèles en 2023" data-ru="Лояльные в 2023 году">Loyal in 2023</span></li><li><span class="key"></span><span data-en="New in 2023" data-fr="Nouveaux en 2023" data-ru="Новые в 2023 году">New in 2023</span></li></ul>
     </article>
     <article class="card wide">
       <h2 id="tSpend24"></h2>
-      <p class="note" data-en="Periods differ: full-year 2023 vs. January–April 2024 year to date." data-fr="Périodes différentes&#160;: année 2023 complète, contre janvier à avril 2024 en cumul à date.">Périodes différentes&#160;: année 2023 complète, contre janvier à avril 2024 en cumul à date.</p>
+      <p class="note" data-en="Periods differ: full-year 2023 vs. January–April 2024 year to date." data-fr="Périodes différentes&#160;: année 2023 complète, contre janvier à avril 2024 en cumul à date." data-ru="Периоды разные: весь 2023 год и только январь–апрель 2024 года.">Periods differ: full-year 2023 vs. January–April 2024 year to date.</p>
       <div class="hb wl" id="cSpend24"></div>
     </article>
   </div>
 
   <section class="imp" aria-labelledby="impTitle">
-    <h2 id="impTitle" data-en="What this means" data-fr="Ce que cela implique">Ce que cela implique</h2>
-    <p class="imp-sub" data-en="Four priorities the data points to, with the figures behind them (all clients, no filter)." data-fr="Quatre priorités que les données font ressortir, avec les chiffres qui les justifient (tous les clients, sans filtre).">Quatre priorités que les données font ressortir, avec les chiffres qui les justifient (tous les clients, sans filtre).</p>
+    <h2 id="impTitle" data-en="What this means" data-fr="Ce que cela implique" data-ru="Что это значит">What this means</h2>
+    <p class="imp-sub" data-en="Four priorities the data points to, with the figures behind them (all clients, no filter)." data-fr="Quatre priorités que les données font ressortir, avec les chiffres qui les justifient (tous les clients, sans filtre)." data-ru="Четыре приоритета, на которые указывают данные, и цифры, которые их подтверждают (все клиенты, без фильтров).">Four priorities the data points to, with the figures behind them (all clients, no filter).</p>
     <ol id="imp"></ol>
   </section>
 
   <details class="card">
-    <summary data-en="See the data by country" data-fr="Voir les données par pays">Voir les données par pays</summary>
+    <summary data-en="See the data by country" data-fr="Voir les données par pays" data-ru="Посмотреть данные по странам">See the data by country</summary>
     <div class="tbl-wrap"><table id="tbl"></table></div>
   </details>
   <details class="card">
-    <summary data-en="Definitions" data-fr="Définitions">Définitions</summary>
+    <summary data-en="Definitions" data-fr="Définitions" data-ru="Определения">Definitions</summary>
     <dl class="defs" id="defs"></dl>
   </details>
 
   <footer class="foot">
-    <p data-en="Source: the Alpha Fashion client database from the CRM Lab case (POLIMI, 2024), 48,526 clients. Only totals are shown here: no individual client data is published." data-fr="Source&#160;: la base clients d'Alpha Fashion du cas CRM Lab (POLIMI, 2024), 48&#160;526 clients. Seuls des totaux sont affichés ici&#160;: aucune donnée client individuelle n'est publiée.">Source&#160;: la base clients d'Alpha Fashion du cas CRM Lab (POLIMI, 2024), 48&#160;526 clients. Seuls des totaux sont affichés ici&#160;: aucune donnée client individuelle n'est publiée.</p>
-    <p><a href="./#work" data-en="← Back to the site" data-fr="← Retour au site">← Retour au site</a></p>
+    <p data-en="Source: the Alpha Fashion client database from the CRM Lab case (POLIMI, 2024), 48,526 clients. Only totals are shown here: no individual client data is published." data-fr="Source&#160;: la base clients d'Alpha Fashion du cas CRM Lab (POLIMI, 2024), 48&#160;526 clients. Seuls des totaux sont affichés ici&#160;: aucune donnée client individuelle n'est publiée." data-ru="Источник: клиентская база Alpha Fashion из кейса CRM Lab (POLIMI, 2024), 48 526 клиентов. Здесь показаны только итоги, данные отдельных клиентов не публикуются.">Source: the Alpha Fashion client database from the CRM Lab case (POLIMI, 2024), 48,526 clients. Only totals are shown here: no individual client data is published.</p>
+    <p><a href="./#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a></p>
   </footer>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -282,7 +296,17 @@ const T = {
         clients:'clients', scope:'You are looking at', allClients:'all clients', rows:['Clients','Sales'],
         came:'bought again', y23:'Full year 2023', y24:'Jan–Apr 2024',
         ofTotal:'of total', vsAll:'vs. all', pt:'pts', across:'across countries',
-        th:['Country','Clients','Sales 2023','Share of sales','Avg spend','Loyal sales','Abroad','Bought again'], total:'Total' }
+        th:['Country','Clients','Sales 2023','Share of sales','Avg spend','Loyal sales','Abroad','Bought again'], total:'Total' },
+  ru: { all:'Все страны', allS:'Все статусы', allR:'Любые траты', loyal:'Лояльные', new:'Новые',
+        countries:['Китай','США','Россия','Великобритания','Италия','Франция','Германия','Япония'],
+        from:['Китая','США','России','Великобритании','Италии','Франции','Германии','Японии'],
+        inn:['Китае','США','России','Великобритании','Италии','Франции','Германии','Японии'],
+        ranges:['Очень низкие','Низкие','Средние','Высокие','Очень высокие'], bands:['менее 500 €','500–1 200 €','1 200–2 500 €','2 500–5 000 €','более 5 000 €'],
+        k:['Клиенты в 2023 году','Продажи за 2023 год','Средние траты на клиента','Доля продаж от лояльных клиентов','Покупали за границей','Снова купили в 2024 году (янв.–апр.)','Лояльные клиенты, ещё без покупок в 2024 году'],
+        clients:['клиент','клиента','клиентов'], scope:'Показано', allClients:'вся база', rows:['Клиенты','Продажи'],
+        came:'купили снова', y23:'Весь 2023 год', y24:'Янв.–апр. 2024',
+        ofTotal:'от итога', vsAll:'к общему уровню', pt:'п. п.', across:'в разных странах',
+        th:['Страна','Клиенты','Продажи 2023','Доля продаж','Средние траты','Продажи от лояльных','За границей','Купили снова'], total:'Итого' }
 };
 const DEFS = {
   fr: [['Clients 2023','Clients ayant acheté au moins une fois en 2023, dans la base de la marque.'],
@@ -298,17 +322,27 @@ const DEFS = {
        ['No purchase yet in 2024','No purchase between 1 January and 30 April 2024. These clients may still come back later in the year.'],
        ['Bought abroad','Bought outside the client\'s country of residence.'],
        ['Average spend','2023 sales ÷ number of 2023 clients.'],
-       ['Spending ranges','Yearly 2023 spend per client. Super-low: under €500. Low: €500 to €1,200. Medium: €1,200 to €2,500. High: €2,500 to €5,000. Super-high: over €5,000.']]
+       ['Spending ranges','Yearly 2023 spend per client. Super-low: under €500. Low: €500 to €1,200. Medium: €1,200 to €2,500. High: €2,500 to €5,000. Super-high: over €5,000.']],
+  ru: [['Клиенты 2023 года','Клиенты из базы бренда, которые купили хотя бы один раз в 2023 году.'],
+       ['Лояльные и новые','Статус каждого клиента в 2023 году, как он записан в базе бренда.'],
+       ['Снова купили в 2024 году','Хотя бы одна покупка с 1 января по 30 апреля 2024 года.'],
+       ['Ещё без покупок в 2024 году','Ни одной покупки с 1 января по 30 апреля 2024 года. Эти клиенты ещё могут вернуться позже в течение года.'],
+       ['Покупка за границей','Покупка вне страны проживания клиента.'],
+       ['Средние траты','Продажи 2023 года ÷ число клиентов 2023 года.'],
+       ['Уровни трат','Траты клиента за 2023 год. Очень низкие: менее 500&#160;€. Низкие: 500–1&#160;200&#160;€. Средние: 1&#160;200–2&#160;500&#160;€. Высокие: 2&#160;500–5&#160;000&#160;€. Очень высокие: более 5&#160;000&#160;€.']]
 };
-let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s) return s === 'fr' ? 'fr' : 'en'; } catch (e) {} return /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'fr' : 'en'; })();
+let lang = (() => { try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en' || s === 'ru') return s; } catch (e) {} const b = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^fr\b/i.test(b) ? 'fr' : /^ru\b/i.test(b) ? 'ru' : 'en'; })();
 const F = { c: -1, s: -1, r: -1 };
 const [iC, iS, iR, iA, iM, iN, iS23, iB, iS23b, iS24b] = [0,1,2,3,4,5,6,7,8,9];
 const NB = ' ';
-const loc = () => lang === 'fr' ? 'fr-FR' : 'en-GB';
+const loc = () => ({ fr: 'fr-FR', en: 'en-GB', ru: 'ru-RU' })[lang];
+// "clients" agrees with its number in Russian: 1 клиент, 2 клиента, 5 клиентов
+const cl = n => lang === 'ru' ? T.ru.clients[{ one: 0, few: 1 }[new Intl.PluralRules('ru').select(Math.round(n))] ?? 2] : T[lang].clients;
 const num = (v, d) => new Intl.NumberFormat(loc(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const int = n => num(Math.round(n), 0);
 const pct = (x, d = 1) => isFinite(x) ? num(x * 100, d) + (lang === 'fr' ? NB + '%' : '%') : '–';
 const eur = n => {
+  if (lang === 'ru') return (n >= 1e6 ? num(n / 1e6, 1) + NB + 'млн' : n >= 1e4 ? num(n / 1e3, 0) + NB + 'тыс.' : num(n, 0)) + NB + '€';
   if (n >= 1e6) return lang === 'fr' ? num(n / 1e6, 1) + NB + 'M€' : '€' + num(n / 1e6, 1) + 'M';
   if (n >= 1e4) return lang === 'fr' ? num(n / 1e3, 0) + NB + 'k€' : '€' + num(n / 1e3, 0) + 'k';
   return lang === 'fr' ? num(n, 0) + NB + '€' : '€' + num(n, 0);
@@ -317,7 +351,7 @@ const pts = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + num(Math.abs(d * 100), 1
 const rel = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + num(Math.abs(d * 100), 0) + (lang === 'fr' ? NB + '%' : '%') + ' ' + T[lang].vsAll;
 const COL = () => lang === 'fr' ? NB + ': ' : ': ';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const list = a => lang === 'fr' ? a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1] : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const list = a => a.slice(0, -1).join(', ') + ({ fr: ' et ', en: ' and ', ru: ' и ' })[lang] + a[a.length - 1];
 
 // sum the summary rows that pass the filters, ignoring the dimensions a chart breaks down by ('*' = no filter at all)
 function sum(rows, ignore = []) {
@@ -366,13 +400,13 @@ function splits(el, rows) {
 const countryClick = (el, ord) => el.querySelectorAll('button').forEach((b, j) => b.onclick = () => { F.c = F.c === ord[j] ? -1 : ord[j]; render(); });
 
 function render() {
-  const t = T[lang], fr = lang === 'fr', all = sum(D.rows), base = sum(D.rows, '*');
+  const t = T[lang], fr = lang === 'fr', ru = lang === 'ru', all = sum(D.rows), base = sum(D.rows, '*');
   // filters
   const opt = (sel, first, list, cur) => { sel.innerHTML = `<option value="-1">${esc(first)}</option>` + list.map((x, k) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(x)}</option>`).join(''); sel.classList.toggle('set', cur >= 0); };
   opt(fC, t.all, t.countries, F.c); opt(fS, t.allS, [t.loyal, t.new], F.s); opt(fR, t.allR, t.ranges.map((r, k) => r + ' (' + t.bands[k] + ')'), F.r);
   reset.hidden = !filtered();
   const parts = [F.c >= 0 ? t.countries[F.c] : null, F.s >= 0 ? (F.s ? t.new : t.loyal) : null, F.r >= 0 ? t.ranges[F.r] : null].filter(Boolean);
-  scope.innerHTML = `${esc(t.scope)}${COL()}<b>${esc(parts.length ? parts.join(' · ') : t.allClients)}</b>, ${esc(int(all.n))} ${esc(t.clients)}.`;
+  scope.innerHTML = `${esc(t.scope)}${COL()}<b>${esc(parts.length ? parts.join(' · ') : t.allClients)}</b>, ${esc(int(all.n))} ${esc(cl(all.n))}.`;
 
   // by country, ignoring the country filter (the chosen one is highlighted)
   const bc = by(iC, 8, ['c']), cTot = bc.reduce((a, x) => a + x.n, 0), sTot = bc.reduce((a, x) => a + x.s, 0);
@@ -394,6 +428,7 @@ function render() {
   // sales by country
   const oS = bc.map((x, i) => i).sort((a, b) => bc[b].s - bc[a].s), top3 = oS.slice(0, 3);
   tSales.textContent = fr ? `${list(top3.map(i => t.countries[i]))}${NB}: ${pct(top3.reduce((a, i) => a + bc[i].s, 0) / sTot, 0)} des ventes`
+                          : ru ? `${pct(top3.reduce((a, i) => a + bc[i].s, 0) / sTot, 0)} продаж приносят клиенты из ${list(top3.map(i => t.from[i]))}`
                           : `${list(top3.map(i => t.countries[i]))}: ${pct(top3.reduce((a, i) => a + bc[i].s, 0) / sTot, 0)} of all sales`;
   hbars(cSales, oS.map(i => ({ l: t.countries[i], v: bc[i].s, d: pct(bc[i].s / sTot), hi: F.c === i, tip: `<b>${esc(t.countries[i])}</b><br>${esc(eur(bc[i].s))} · ${esc(pct(bc[i].s / sTot))}` })), Math.max(...bc.map(x => x.s)), true);
   countryClick(cSales, oS);
@@ -401,20 +436,23 @@ function render() {
   // clients by country
   const oC = bc.map((x, i) => i).sort((a, b) => bc[b].n - bc[a].n);
   tClients.textContent = fr ? `${t.countries[oC[0]]} et ${t.countries[oC[1]]}${NB}: ${pct((bc[oC[0]].n + bc[oC[1]].n) / cTot, 0)} des clients`
-                            : `${t.countries[oC[0]]} and ${t.countries[oC[1]]}: ${pct((bc[oC[0]].n + bc[oC[1]].n) / cTot, 0)} of all clients`;
-  hbars(cClients, oC.map(i => ({ l: t.countries[i], v: bc[i].n, d: int(bc[i].n), hi: F.c === i, tip: `<b>${esc(t.countries[i])}</b><br>${esc(int(bc[i].n))} ${esc(t.clients)} · ${esc(pct(bc[i].n / cTot))}` })), Math.max(...bc.map(x => x.n)), true);
+                            : ru ? `${pct((bc[oC[0]].n + bc[oC[1]].n) / cTot, 0)} клиентов живут в ${t.inn[oC[0]]} и ${t.inn[oC[1]]}`
+                          : `${t.countries[oC[0]]} and ${t.countries[oC[1]]}: ${pct((bc[oC[0]].n + bc[oC[1]].n) / cTot, 0)} of all clients`;
+  hbars(cClients, oC.map(i => ({ l: t.countries[i], v: bc[i].n, d: int(bc[i].n), hi: F.c === i, tip: `<b>${esc(t.countries[i])}</b><br>${esc(int(bc[i].n))} ${esc(cl(bc[i].n))} · ${esc(pct(bc[i].n / cTot))}` })), Math.max(...bc.map(x => x.n)), true);
   countryClick(cClients, oC);
 
   // average spend by country
   const avg = bc.map(x => r(x.s, x.n)), oA = avg.map((x, i) => i).sort((a, b) => avg[b] - avg[a]), lo = oA[oA.length - 1];
   tSpend.textContent = fr ? `Dépense moyenne la plus haute${NB}: ${t.countries[oA[0]]} (${eur(avg[oA[0]])}), la plus basse${NB}: ${t.countries[lo]} (${eur(avg[lo])})`
+                          : ru ? `Больше всего тратят клиенты из ${t.from[oA[0]]} (${eur(avg[oA[0]])}), меньше всего из ${t.from[lo]} (${eur(avg[lo])})`
                           : `Highest average spend: ${t.countries[oA[0]]} (${eur(avg[oA[0]])}); lowest: ${t.countries[lo]} (${eur(avg[lo])})`;
-  hbars(cSpend, oA.map(i => ({ l: t.countries[i], v: avg[i], d: eur(avg[i]), hi: F.c === i, tip: `<b>${esc(t.countries[i])}</b><br>${esc(eur(avg[i]))} · ${esc(int(bc[i].n))} ${esc(t.clients)}` })), Math.max(...avg), true);
+  hbars(cSpend, oA.map(i => ({ l: t.countries[i], v: avg[i], d: eur(avg[i]), hi: F.c === i, tip: `<b>${esc(t.countries[i])}</b><br>${esc(eur(avg[i]))} · ${esc(int(bc[i].n))} ${esc(cl(bc[i].n))}` })), Math.max(...avg), true);
   countryClick(cSpend, oA);
 
   // loyal vs new (ignoring the status filter)
   const ls = sum(D.rows, ['s']), lc = r(ls.nl, ls.n), lsale = r(ls.sl, ls.s);
   tLoyal.textContent = fr ? `Fidèles : ${pct(lc, 0)} des clients, ${pct(lsale, 0)} des ventes`.replace(' :', NB + ':')
+                          : ru ? `Лояльные клиенты составляют ${pct(lc, 0)} базы и приносят ${pct(lsale, 0)} продаж`
                           : `Loyal clients: ${pct(lc, 0)} of clients, ${pct(lsale, 0)} of sales`;
   splits(cLoyal, [
     { l: t.rows[0], segs: [{ v: lc, c: 'pk', tip: `<b>${esc(t.loyal)}</b>${COL()}${esc(int(ls.nl))}` }, { v: 1 - lc, c: '', tip: `<b>${esc(t.new)}</b>${COL()}${esc(int(ls.n - ls.nl))}` }] },
@@ -424,16 +462,18 @@ function render() {
   const br = by(iR, 5, ['r']), rn = br.reduce((a, x) => a + x.n, 0), rs = br.reduce((a, x) => a + x.s, 0);
   const topS = r(br[3].s + br[4].s, rs), topN = r(br[3].n + br[4].n, rn);
   tRange.textContent = fr ? `Les deux tranches les plus hautes : ${pct(topN, 0)} des clients, ${pct(topS, 0)} des ventes`.replace(' :', NB + ':')
+                          : ru ? `На два верхних уровня трат приходится ${pct(topN, 0)} клиентов и ${pct(topS, 0)} продаж`
                           : `The top two spending ranges: ${pct(topN, 0)} of clients, ${pct(topS, 0)} of sales`;
   splits(cRange, [
-    { l: t.rows[0], segs: br.map((x, i) => ({ v: r(x.n, rn), c: 'r' + (i + 1), tip: `<b>${esc(t.ranges[i])}</b> (${esc(t.bands[i])})<br>${esc(int(x.n))} ${esc(t.clients)} · ${esc(pct(r(x.n, rn)))}` })) },
+    { l: t.rows[0], segs: br.map((x, i) => ({ v: r(x.n, rn), c: 'r' + (i + 1), tip: `<b>${esc(t.ranges[i])}</b> (${esc(t.bands[i])})<br>${esc(int(x.n))} ${esc(cl(x.n))} · ${esc(pct(r(x.n, rn)))}` })) },
     { l: t.rows[1], segs: br.map((x, i) => ({ v: r(x.s, rs), c: 'r' + (i + 1), tip: `<b>${esc(t.ranges[i])}</b> (${esc(t.bands[i])})<br>${esc(eur(x.s))} · ${esc(pct(r(x.s, rs)))}` })) }]);
   lRange.innerHTML = t.ranges.map((x, i) => `<li><span class="key r${i + 1}"></span>${esc(x)}</li>`).join('');
 
   // bought again, by 2023 status and by spending range
   const bs = by(iS, 2, ['s']), brr = by(iR, 5, ['r']), rl = r(bs[0].b, bs[0].n), rnw = r(bs[1].b, bs[1].n);
   tBack.textContent = fr ? `Seuls ${pct(rl, 0)} des fidèles ont racheté, contre ${pct(rnw, 0)} des nouveaux`
-                         : `Only ${pct(rl, 0)} of loyal clients bought again, against ${pct(rnw, 0)} of new ones`;
+                         : ru ? `Снова купили ${pct(rl, 0)} лояльных клиентов и ${pct(rnw, 0)} новых`
+                          : `Only ${pct(rl, 0)} of loyal clients bought again, against ${pct(rnw, 0)} of new ones`;
   const mk = (l, x, hi) => ({ l, v: r(x.b, x.n), d: pct(r(x.b, x.n), 0), hi, tip: `<b>${esc(l)}</b><br>${esc(int(x.b))} / ${esc(int(x.n))} ${esc(t.came)}` });
   hbars(cBack, [mk(t.loyal, bs[0], F.s === 0), mk(t.new, bs[1], F.s === 1), { sep: 1 }, ...[0, 1, 2, 3, 4].map(i => mk(t.ranges[i], brr[i], F.r === i))], 1, false);
 
@@ -442,15 +482,17 @@ function render() {
   const oI = idle.map((x, i) => i).sort((a, b) => (idle[b].L + idle[b].N) - (idle[a].L + idle[a].N));
   const idleAll = sum(D.rows, ['c', 's']), idleN = idleAll.n - idleAll.b;
   tIdle.textContent = fr ? `${pct(r(idleAll.idleL, idleN), 0)} des clients sans achat en 2024 étaient fidèles en 2023`
-                         : `${pct(r(idleAll.idleL, idleN), 0)} of clients with no purchase yet in 2024 were loyal in 2023`;
+                         : ru ? `${pct(r(idleAll.idleL, idleN), 0)} клиентов, ещё не купивших в 2024 году, были лояльными в 2023 году`
+                          : `${pct(r(idleAll.idleL, idleN), 0)} of clients with no purchase yet in 2024 were loyal in 2023`;
   splits(cIdle, oI.map(i => { const x = idle[i], tot = x.L + x.N, l = r(x.L, tot);
     return { l: t.countries[i], n: int(tot), segs: [{ v: l, c: 'pk', tip: `<b>${esc(t.countries[i])}</b><br>${esc(t.loyal)}${COL()}${esc(int(x.L))}` }, { v: 1 - l, c: '', tip: `<b>${esc(t.countries[i])}</b><br>${esc(t.new)}${COL()}${esc(int(x.N))}` }] }; }));
 
   // what returning clients spent
   const ratio = r(all.s24, all.sb);
   tSpend24.textContent = fr ? `En quatre mois, les clients revenus ont déjà dépensé ${pct(ratio, 0)} de leur total 2023`
-                            : `In four months, returning clients already spent ${pct(ratio, 0)} of their 2023 total`;
-  hbars(cSpend24, [{ l: t.y23, v: all.sb, d: eur(all.sb), tip: `<b>${esc(t.y23)}</b><br>${esc(eur(all.sb))} · ${esc(int(all.b))} ${esc(t.clients)}` }, { l: t.y24, v: all.s24, d: eur(all.s24), hi: true, tip: `<b>${esc(t.y24)}</b><br>${esc(eur(all.s24))} · ${esc(int(all.b))} ${esc(t.clients)}` }], Math.max(all.sb, all.s24), false);
+                            : ru ? `За четыре месяца вернувшиеся клиенты уже потратили ${pct(ratio, 0)} своей суммы за 2023 год`
+                          : `In four months, returning clients already spent ${pct(ratio, 0)} of their 2023 total`;
+  hbars(cSpend24, [{ l: t.y23, v: all.sb, d: eur(all.sb), tip: `<b>${esc(t.y23)}</b><br>${esc(eur(all.sb))} · ${esc(int(all.b))} ${esc(cl(all.b))}` }, { l: t.y24, v: all.s24, d: eur(all.s24), hi: true, tip: `<b>${esc(t.y24)}</b><br>${esc(eur(all.s24))} · ${esc(int(all.b))} ${esc(cl(all.b))}` }], Math.max(all.sb, all.s24), false);
 
   // what this means: always on all clients
   const B = base, bAll = by(iR, 5, '*'), bSt = by(iS, 2, '*'), bCo = by(iC, 8, '*');
@@ -461,6 +503,11 @@ function render() {
     ['Faire monter la dépense moyenne', `La tranche très faible regroupe <b>${pct(r(bAll[0].n, B.n))}</b> des clients pour <b>${pct(r(bAll[0].s, B.s))}</b> des ventes. Faire passer une partie d'entre eux à la tranche suivante fait monter la dépense moyenne.`],
     ['Investir dans les marchés à forte valeur', `${esc(list(oT.map(i => T.fr.countries[i])))} ont la dépense moyenne par client la plus élevée&#160;: <b>${esc(eur(bAvg[oT[0]]))}</b>, <b>${esc(eur(bAvg[oT[1]]))}</b> et <b>${esc(eur(bAvg[oT[2]]))}</b>.`],
     ['Faciliter l\'achat à l\'étranger', `<b>${pct(r(B.na, B.n))}</b> des clients ont acheté hors de leur pays de résidence, dans tous les marchés&#160;: la même reconnaissance et le même service doivent les suivre d'une boutique à l'autre.`]
+  ] : ru ? [
+    ['Сначала вернуть лояльных клиентов', `Они приносят <b>${pct(r(B.sl, B.s))}</b> продаж, но до конца апреля снова купили только <b>${pct(r(bSt[0].b, bSt[0].n), 0)}</b> из них. Среди клиентов, ещё не купивших в 2024 году, их <b>${pct(r(B.idleL, idleB))}</b>.`],
+    ['Поднять средние траты', `На клиентов с очень низкими тратами приходится <b>${pct(r(bAll[0].n, B.n))}</b> базы и <b>${pct(r(bAll[0].s, B.s))}</b> продаж. Если часть из них поднимется на один уровень, средние траты вырастут.`],
+    ['Вкладывать в рынки с высокими тратами', `Больше всего в среднем тратят клиенты из ${esc(list(oT.map(i => T.ru.from[i])))}, соответственно <b>${esc(eur(bAvg[oT[0]]))}</b>, <b>${esc(eur(bAvg[oT[1]]))}</b> и <b>${esc(eur(bAvg[oT[2]]))}</b>.`],
+    ['Упростить покупки за границей', `<b>${pct(r(B.na, B.n))}</b> клиентов покупали вне страны проживания, и так на всех рынках. В каждом магазине их должны узнавать и обслуживать одинаково хорошо.`]
   ] : [
     ['Win back loyal clients first', `They make <b>${pct(r(B.sl, B.s))}</b> of sales, yet only <b>${pct(r(bSt[0].b, bSt[0].n), 0)}</b> bought again by April, and they are <b>${pct(r(B.idleL, idleB))}</b> of clients with no purchase yet in 2024.`],
     ['Raise the average spend', `The Super-low range holds <b>${pct(r(bAll[0].n, B.n))}</b> of clients for <b>${pct(r(bAll[0].s, B.s))}</b> of sales. Moving some of them up one range lifts the average spend.`],
@@ -478,8 +525,8 @@ function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang]);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
-  document.title = fr ? 'Alpha Fashion · Tableau de bord clients · Vera Soldatenko' : 'Alpha Fashion · Client dashboard · Vera Soldatenko';
-  kpis.setAttribute('aria-label', fr ? 'Indicateurs clés' : 'Key figures');
+  document.title = fr ? 'Alpha Fashion · Tableau de bord clients · Vera Soldatenko' : ru ? 'Alpha Fashion · Дашборд клиентов · Vera Soldatenko' : 'Alpha Fashion · Client dashboard · Vera Soldatenko';
+  kpis.setAttribute('aria-label', fr ? 'Indicateurs clés' : ru ? 'Ключевые показатели' : 'Key figures');
 }
 const fC = document.getElementById('fC'), fS = document.getElementById('fS'), fR = document.getElementById('fR'), reset = document.getElementById('reset');
 fC.onchange = () => { F.c = +fC.value; render(); };
