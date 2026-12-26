@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://vsoldatenko.fr/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/fr/"/>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vsoldatenko.fr/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/en/"/>
   </url>
   <url>
-    <loc>https://vsoldatenko.fr/fr/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/fr/"/>
+    <loc>https://vsoldatenko.fr/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vsoldatenko.fr/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/en/"/>
   </url>
   <url>
     <loc>https://vsoldatenko.fr/ru/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/fr/"/>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vsoldatenko.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vsoldatenko.fr/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vsoldatenko.fr/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vsoldatenko.fr/en/"/>
   </url>
   <url>
     <loc>https://vsoldatenko.fr/monsejour-case-study</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://vsoldatenko.fr/monsejour/</loc>

@@ -1,10 +1,9 @@
 /* Vera Soldatenko · site script. Language, hero typewriter, lanyard badge. */
 const WORD_COLOURS = ['--w1', '--w2', '--w3', '--w4', '--w5', '--w6'];
-// /fr/ and /ru/ always open in their language, so a link can be sent to a recruiter. On / it is
-// English first; French or Russian only when the visitor picked it or their browser's first language is French or Russian
-const LANG_PATH = { en: '/', fr: '/fr/', ru: '/ru/' };
-const urlLang = (location.pathname.match(/^\/(fr|ru)(?:\/|$)/) || [])[1];
-let lang = (() => { if (urlLang) { try { localStorage.setItem('site-lang', urlLang); } catch (e) {} return urlLang; } try { const s = localStorage.getItem('site-lang'); if (s === 'fr' || s === 'en' || s === 'ru') return s; } catch (e) {} const b = (navigator.languages && navigator.languages[0]) || navigator.language || ''; return /^fr\b/i.test(b) ? 'fr' : /^ru\b/i.test(b) ? 'ru' : 'en'; })();
+// Each address always opens in its own language, so a link can be sent to a recruiter: / is French, /en/ English, /ru/ Russian
+const LANG_PATH = { en: '/en/', fr: '/', ru: '/ru/' };
+let lang = (location.pathname.match(/^\/(en|ru)(?:\/|$)/) || [])[1] || 'fr';
+try { localStorage.setItem('site-lang', lang); } catch (e) {}   // the dashboard, case study and privacy page follow it
 const LK = { en: 'En', fr: 'Fr', ru: 'Ru' };   // dataset suffixes: data-alt-ru -> dataset.altRu
 const LOCALE = { en: 'en-GB', fr: 'fr-FR', ru: 'ru-RU' };
 const pick = (en, fr, ru) => lang === 'fr' ? fr : lang === 'ru' ? ru : en;
@@ -64,7 +63,7 @@ document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('cl
   if (b.dataset.langBtn === lang) return;
   lang = b.dataset.langBtn;
   try { localStorage.setItem('site-lang', lang); } catch (e) {}
-  if (/^\/(?:(?:fr|ru)\/?)?(?:index\.html)?$/.test(location.pathname)) history.replaceState(history.state, '', LANG_PATH[lang] + location.hash);   // the address follows the language, so copying it shares the right one
+  if (/^\/(?:(?:en|ru)\/?)?(?:index\.html)?$/.test(location.pathname)) history.replaceState(history.state, '', LANG_PATH[lang] + location.hash);   // the address follows the language, so copying it shares the right one
   relabel();
 }));
 

@@ -181,9 +181,9 @@ tfoot td{font-weight:600}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./" aria-label="Vera Soldatenko">vera<i></i></a>
+  <a class="logo" href="/en/" data-href-en="/en/" data-href-fr="/" data-href-ru="/ru/" aria-label="Vera Soldatenko">vera<i></i></a>
   <div class="top-r">
-    <a class="back" href="./#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a>
+    <a class="back" href="/en/#work" data-href-en="/en/#work" data-href-fr="/#work" data-href-ru="/ru/#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="fr" aria-pressed="false">FR</button><span aria-hidden="true">|</span><button type="button" data-l="en" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
   </div>
 </div></header>
@@ -273,7 +273,7 @@ tfoot td{font-weight:600}
 
   <footer class="foot">
     <p data-en="Source: the Alpha Fashion client database from the CRM Lab case (POLIMI, 2024), 48,526 clients. Only totals are shown here: no individual client data is published." data-fr="Source&#160;: la base clients d'Alpha Fashion du cas CRM Lab (POLIMI, 2024), 48&#160;526 clients. Seuls des totaux sont affichés ici&#160;: aucune donnée client individuelle n'est publiée." data-ru="Источник: клиентская база Alpha Fashion из кейса CRM Lab (POLIMI, 2024), 48 526 клиентов. Здесь показаны только итоги, данные отдельных клиентов не публикуются.">Source: the Alpha Fashion client database from the CRM Lab case (POLIMI, 2024), 48,526 clients. Only totals are shown here: no individual client data is published.</p>
-    <p><a href="./#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a></p>
+    <p><a href="/en/#work" data-href-en="/en/#work" data-href-fr="/#work" data-href-ru="/ru/#work" data-en="← Back to the site" data-fr="← Retour au site" data-ru="← Назад на сайт">← Back to the site</a></p>
   </footer>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -523,6 +523,7 @@ function render() {
 
   // static texts
   document.documentElement.lang = lang;
+  document.querySelectorAll('[data-href-en]').forEach(el => el.href = el.getAttribute('data-href-' + lang));
   document.querySelectorAll('[data-en][data-fr]').forEach(el => el.textContent = el.dataset[lang]);
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
   document.title = fr ? 'Alpha Fashion · Tableau de bord clients · Vera Soldatenko' : ru ? 'Alpha Fashion · Дашборд клиентов · Vera Soldatenko' : 'Alpha Fashion · Client dashboard · Vera Soldatenko';
