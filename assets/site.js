@@ -30,7 +30,7 @@ const ruPlural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; retur
 })();
 
 // ---------- language ----------
-const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et connaissance client', ru: 'Вера Солдатенко · Омниканальный маркетинг и потребительская аналитика' };
+const TITLES = { en: 'Vera Soldatenko · Consumer Insights & Omnichannel CX Analyst', fr: 'Vera Soldatenko · Chargée d’études marketing & expérience client omnicanale', ru: 'Вера Солдатенко · Маркетолог-аналитик, исследования и клиентский опыт (CX)' };
 function relabel() {
   document.documentElement.lang = lang;
   document.title = TITLES[lang];

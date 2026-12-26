@@ -1295,7 +1295,7 @@ html.lb-open{overflow:hidden}
   .sx-item[data-t="creative"]+.sx-item[data-t="creative"] .sx-type{display:none}
   .sx-item:first-child .sx-link{padding-top:var(--s-3)}
   .sx-item:last-child .sx-link{padding-bottom:var(--s-3)}
-  .sx-item[data-t="analysis"]:not(.sx-item[data-t="analysis"]+.sx-item),
+  .sx-item[data-t="strategy"]:not(.sx-item[data-t="strategy"]+.sx-item),
   .sx-item[data-t="creative"]:not(.sx-item[data-t="creative"]+.sx-item){margin-top:var(--s-3);padding-top:var(--s-3);border-top:1px solid var(--line)}
 
   /* frameworks fold into one row; each opens its plain-words meaning in place */
@@ -1878,3 +1878,11 @@ button.tp{border:0;cursor:pointer}
 .ct-legal a:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:4px}
 @media (min-width:1000px){.tl>.tl-left[data-i="13"]{z-index:2}}   /* MonSéjour sits inside the Today box, so it stays on top and clickable */
 .tw-done .caret{animation:none;opacity:0}   /* the typing has finished */
+
+/* first screen: the target role sits between the headline and the intro */
+.hero .hero-role{margin:var(--s-5) 0 0;max-width:34ch;font:700 clamp(19px,1.9vw,24px)/1.3 var(--f-body);color:var(--cta);text-wrap:balance}
+.hero .hero-role+.sub{margin-top:var(--s-3)}
+/* a process card with three steps instead of six */
+.js-sk .sk-stack>.sk-process-3{align-self:start}
+.sk-process.sk-process-3 li:last-child::after{display:none}
+@media (min-width:600px){.sk-process-3 ol{grid-template-rows:none;gap:var(--s-6)}.sk-process-3 li{min-height:56px}.sk-process-3 li::after{bottom:calc(-1 * var(--s-6) + 6px)}}
