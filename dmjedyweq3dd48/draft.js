@@ -48,6 +48,8 @@
     if (a === 'toggle') menu(!menuOpen);
     if (a === 'shade' && menuOpen && ev.target === t) menu(false);
     if (a === 'close') close('name');
+    if (a === 'doctor') document.getElementById('doc-' + t.getAttribute('data-doc')).showModal();
+    if (a === 'shut' && (t.tagName === 'BUTTON' || ev.target === t)) t.closest('dialog').close(); // the cross, or a click outside
     if (a === 'fix') close('phone');
   });
   document.addEventListener('keydown', function (ev) {
