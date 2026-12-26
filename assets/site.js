@@ -30,7 +30,7 @@ const ruPlural = (n, [one, few, many]) => { const a = n % 10, b = n % 100; retur
 })();
 
 // ---------- language ----------
-const TITLES = { en: 'Vera Soldatenko · Omnichannel marketing and consumer analytics', fr: 'Vera Soldatenko · Marketing omnicanal et connaissance client', ru: 'Вера Солдатенко · Омниканальный маркетинг и потребительская аналитика' };
+const TITLES = { en: 'Vera Soldatenko · Consumer Insights & Omnichannel CX Analyst', fr: 'Vera Soldatenko · Chargée d’études marketing & expérience client omnicanale', ru: 'Вера Солдатенко · Маркетолог-аналитик, исследования и клиентский опыт (CX)' };
 function relabel() {
   document.documentElement.lang = lang;
   document.title = TITLES[lang];
@@ -573,7 +573,8 @@ document.querySelectorAll('.cs').forEach(cs => {
   steps.forEach((s, k) => s.addEventListener('click', () => go(k)));
   cs.querySelectorAll('.cs-next').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.go; go(n); steps[n].focus({ preventScroll: true }); }));
   const z = () => cs.parentElement.querySelector('.cs-deck .deck-zoom');
-  cs.querySelector('.cs-slides').addEventListener('click', () => { const b = z(); if (b) b.click(); });
+  const sl = cs.querySelector('.cs-slides');   // a case without slides has no button
+  if (sl) sl.addEventListener('click', () => { const b = z(); if (b) b.click(); });
 });
 // ---------- dialogs ("Relevant award"): open from their button, close on the ✕, Escape or a click outside ----------
 document.querySelectorAll('[aria-haspopup="dialog"][aria-controls]').forEach(b => {
