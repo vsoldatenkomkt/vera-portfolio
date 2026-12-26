@@ -9,7 +9,8 @@
 // Any capitalisation of /monsejour (e.g. /MonSejour) goes to the MonSéjour page.
 (function () {
   var p = location.pathname.replace(/\/+$/, "").toLowerCase();
-  if (p === "/fr" || p === "/ru") location.replace(p + "/" + location.search + location.hash);   // /RU and /FR too
+  if (p === "/fr") location.replace("/" + location.search + location.hash);
+  if (p === "/en" || p === "/ru") location.replace(p + "/" + location.search + location.hash);   // /RU and /EN too
   if (p === "/monsejour" || p === "/monsejour/index.html") location.replace("/monsejour/" + location.search + location.hash);
 })();
 </script>
@@ -33,7 +34,7 @@ a {
 <main>
   <h1 id="t">Page not found</h1>
   <p id="p">This page doesn’t exist or has moved.</p>
-  <a id="a" href="/">Go to the home page</a>
+  <a id="a" href="/en/">Go to the home page</a>
 </main>
 <script>
 // French and Russian addresses get the message in their own language
@@ -42,7 +43,7 @@ a {
   var T = { fr: ['Page introuvable', 'Cette page n’existe pas ou a été déplacée.', 'Retour à l’accueil'], ru: ['Страница не найдена', 'Такой страницы нет или она перемещена.', 'На главную'] }[L];
   document.documentElement.lang = L; document.title = T[0];
   ['t', 'p', 'a'].forEach(function (k, i) { document.getElementById(k).textContent = T[i]; });
-  document.getElementById('a').href = '/' + L + '/';
+  document.getElementById('a').href = L === 'fr' ? '/' : '/' + L + '/';
 })();
 </script>
 </body>
