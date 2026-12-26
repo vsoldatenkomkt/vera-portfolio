@@ -1822,8 +1822,8 @@ button.tp{border:0;cursor:pointer}
 /* career timeline is desktop-only (Vera, 16 Nov): below 1000px the whole section is hidden again, story cards included */
 @media (max-width:999px){#resume{display:none}}
 
-/* Product & AI: the MonSéjour app (one project, so no star picker); indigo is the app's own colour, used here only */
-.js-sk .sk-solo .sk-body.sk-rail .sk-sky{display:none}
+/* Product & AI: the MonSéjour and Kladok apps; indigo is the app's own colour, used here only */
+.js-sk .sk-solo:not(.sk-duo) .sk-body.sk-rail .sk-sky{display:none}
 .sk-solo .sk-kick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2)}
 .sk-solo .sk-kick .pd-dot,.skm-card .sk-kick .pd-dot{flex:none}
 .sk-solo .sk-tools{margin-top:var(--s-4)}
@@ -1835,6 +1835,9 @@ button.tp{border:0;cursor:pointer}
 .ms-l{margin:var(--s-3) 0 0;font:500 20px/1.35 var(--f-body);color:#fff}
 .ms-ph{display:block;width:100%;max-width:270px;justify-self:center;padding:2.6%;border-radius:38px;background:#0B0D18}
 .ms-ph img{display:block;width:100%;height:auto;border-radius:32px}
+.sk-kl{background:#2F5A3C}   /* Kladok's own green, used here only */
+.sk-kl .ms-ph{padding-bottom:0;border-radius:38px 38px 0 0}
+.sk-kl .ms-ph img{border-radius:32px 32px 0 0}
 @media (max-width:767px){
   .skm-sky{height:268px}
   .skm-card .sk-ms{height:auto;margin:var(--s-3) 0 var(--s-4) !important;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-5) 0;max-height:440px;border-radius:12px}

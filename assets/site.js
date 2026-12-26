@@ -573,7 +573,8 @@ document.querySelectorAll('.cs').forEach(cs => {
   steps.forEach((s, k) => s.addEventListener('click', () => go(k)));
   cs.querySelectorAll('.cs-next').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.go; go(n); steps[n].focus({ preventScroll: true }); }));
   const z = () => cs.parentElement.querySelector('.cs-deck .deck-zoom');
-  cs.querySelector('.cs-slides').addEventListener('click', () => { const b = z(); if (b) b.click(); });
+  const sl = cs.querySelector('.cs-slides');   // a case without slides has no button
+  if (sl) sl.addEventListener('click', () => { const b = z(); if (b) b.click(); });
 });
 // ---------- dialogs ("Relevant award"): open from their button, close on the ✕, Escape or a click outside ----------
 document.querySelectorAll('[aria-haspopup="dialog"][aria-controls]').forEach(b => {
