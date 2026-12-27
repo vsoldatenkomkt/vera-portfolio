@@ -17,7 +17,8 @@
   }
   function mark(id, msg) {
     var el = $('#' + id); text(id + 'Err', msg || ''); show(id + 'Err', !!msg);
-    if (id !== 'ok') { el.setAttribute('aria-invalid', !!msg); el.style.borderColor = msg ? '#B3261E' : '#6E8B87'; }
+    el.setAttribute('aria-invalid', !!msg);
+    if (id !== 'ok') el.style.borderColor = msg ? '#B3261E' : '#6E8B87';
   }
   function check() {
     var name = $('#name').value.trim(), phone = $('#phone').value.trim(), d = phone.replace(/\D/g, ''), e = {};
