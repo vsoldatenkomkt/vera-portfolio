@@ -1836,6 +1836,7 @@ button.tp{border:0;cursor:pointer}
 .ms-ph{display:block;width:100%;max-width:270px;justify-self:center;padding:2.6%;border-radius:38px;background:#0B0D18}
 .ms-ph img{display:block;width:100%;height:auto;border-radius:32px}
 .sk-kl{background:#2F5A3C}   /* Kladok's own green, used here only */
+.sk-hs{background:#6B3BAE}   /* violet from HeritageSpeak’s own colour range, used here only */
 .sk-kl .ms-ph{padding-bottom:0;border-radius:38px 38px 0 0}
 .sk-kl .ms-ph img{border-radius:32px 32px 0 0}
 @media (max-width:767px){
