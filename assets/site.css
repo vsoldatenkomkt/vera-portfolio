@@ -1835,6 +1835,10 @@ button.tp{border:0;cursor:pointer}
 .ms-l{margin:var(--s-3) 0 0;font:500 20px/1.35 var(--f-body);color:#fff}
 .ms-ph{display:block;width:100%;max-width:270px;justify-self:center;padding:2.6%;border-radius:38px;background:#0B0D18}
 .ms-ph img{display:block;width:100%;height:auto;border-radius:32px}
+/* MonSéjour: one wide picture of the three devices, running to the card's edges */
+.sk-ms3{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:var(--s-2)}
+.ms-dev{display:block;margin:0 calc(-1*var(--s-6));align-self:start;align-self:safe end}   /* never climbs over the text */
+.ms-dev img{display:block;width:100%;height:auto}
 .sk-kl{background:#2F5A3C}   /* Kladok's own green, used here only */
 .sk-hs{background:#6B3BAE}   /* violet from HeritageSpeak’s own colour range, used here only */
 .sk-kl .ms-ph{padding-bottom:0;border-radius:38px 38px 0 0}
@@ -1844,6 +1848,8 @@ button.tp{border:0;cursor:pointer}
   .skm-card .sk-ms{height:auto;margin:var(--s-3) 0 var(--s-4) !important;grid-template-columns:minmax(0,1fr);gap:var(--s-5);padding:var(--s-5) var(--s-5) 0;max-height:440px;border-radius:12px}
   .skm-card .sk-ms .cs-title{margin-top:var(--s-3);font-size:32px}
   .skm-card .ms-ph{max-width:220px}
+  .skm-card .sk-ms3{gap:var(--s-3)}
+  .skm-card .ms-dev{margin:0 calc(-1*var(--s-5))}
   .skm-card .sk-dash-a{width:100%;justify-content:center;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(26,21,17,.12)}
 }
 
